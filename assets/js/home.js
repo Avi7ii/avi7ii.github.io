@@ -54,29 +54,4 @@
   window.addEventListener('hashchange', queueNavUpdate);
   document.addEventListener('localechange', queueNavUpdate);
   updateActiveNav();
-
-  document.querySelectorAll('.star-chip[data-repo]').forEach((chip) => {
-    const key = 'stars:' + chip.dataset.repo;
-
-    function show(value) {
-      chip.querySelector('.star-num').textContent = value;
-      chip.querySelector('.star-count').hidden = false;
-    }
-
-    let cached = null;
-    try { cached = sessionStorage.getItem(key); } catch {}
-    if (cached) {
-      show(cached);
-      return;
-    }
-
-    fetch('https://img.shields.io/github/stars/' + chip.dataset.repo + '.json')
-      .then((response) => response.ok ? response.json() : Promise.reject())
-      .then(({value}) => {
-        if (!/^[\d.]+k?$/i.test(value)) return;
-        show(value);
-        try { sessionStorage.setItem(key, value); } catch {}
-      })
-      .catch(() => {});
-  });
 })();
