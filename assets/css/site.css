@@ -1,0 +1,91 @@
+:root[lang="en"] [data-lang="zh-CN"],
+:root[lang="zh-CN"] [data-lang="en"] {
+  display: none !important;
+}
+
+body.theme-luka .language-toggle {
+  border: 0;
+  background: none;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+body.theme-luka .social-icons {
+  position: relative;
+}
+
+body.theme-luka .social-icons > a svg.arxiv-icon {
+  width: 20px;
+  height: 20px;
+}
+
+body.theme-luka .email-picker summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.email-picker summary::-webkit-details-marker {
+  display: none;
+}
+
+body.theme-luka .email-list {
+  position: absolute;
+  z-index: 2;
+  inset: calc(100% + 8px) auto auto 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  padding: 5px;
+  border: 1px solid var(--luka-hairline);
+  border-radius: 10px;
+  background: var(--luka-surface);
+  box-shadow: 0 8px 24px var(--luka-card-shadow);
+  text-align: left;
+}
+
+body.theme-luka .email-list a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--luka-accent-text);
+  overflow-wrap: anywhere;
+}
+
+.institution-logos {
+  display: grid;
+  justify-items: center;
+  row-gap: 10px;
+  width: 48px;
+  flex-shrink: 0;
+}
+
+.institution-join {
+  display: block;
+  color: var(--luka-heading);
+}
+
+.institution-badge {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+body.theme-luka #experience .exp-list {
+  gap: 28px;
+}
+
+:root[lang="zh-CN"] body.theme-luka #experience .exp-list {
+  row-gap: 34px;
+}
+
+body.theme-luka .exp-detail + .exp-detail {
+  margin-top: 3px;
+}
+
+body.theme-luka .exp-title a {
+  color: inherit;
+}
