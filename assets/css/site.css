@@ -74,6 +74,10 @@ body.theme-luka .email-list a {
   height: auto;
 }
 
+body.theme-luka #education .exp-list {
+  gap: 22px;
+}
+
 body.theme-luka #experience .exp-list {
   gap: 28px;
 }
