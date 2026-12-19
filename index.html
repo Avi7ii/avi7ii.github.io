@@ -283,8 +283,8 @@
       <div id="visit-privacy" hidden style="color:var(--luka-secondary);font-size:13px;margin:24px 0">
         <details>
           <summary style="cursor:pointer"><span data-lang="zh-CN">访问统计与隐私设置</span><span data-lang="en">Visitor statistics and privacy</span></summary>
-          <p data-lang="zh-CN">是否允许赵志轩统计此主页的访问情况？同意后，腾讯云 EdgeOne 会在中国大陆境外处理网络出口 IP，估算城市，用每天不同的代号去重。本站统计库保存日期、国家或地区、城市、当日代号和浏览次数，用于查看历史趋势，不保存完整 IP。记录保留至删除。可随时在此停用，拒绝不影响浏览。如有疑问请<a href="mailto:zhaozhixuan@stumail.ysu.edu.cn">联系我</a>。</p>
-          <p data-lang="en">Allow Zhixuan Zhao to measure visits to this homepage? Tencent Cloud EdgeOne processes your network IP outside mainland China to estimate your city. The statistics store keeps the date, country or region, city, a daily code for deduplication and views until deleted, without the full IP. You can decline or turn this off here at any time without affecting access. <a href="mailto:zhaozhixuan@stumail.ysu.edu.cn">Contact me</a> with questions.</p>
+          <p data-lang="zh-CN">是否允许赵志轩统计此主页的访问情况？同意后，腾讯云 EdgeOne 会在中国大陆境外处理网络出口 IP，估算城市，用每天不同的代号去重。本站统计库保存日期、国家或地区、城市、当日代号和浏览次数，用于查看历史趋势，不保存完整 IP。记录保留至删除。可随时访问本站 /#privacy 停用，拒绝不影响浏览。如有疑问请<a href="mailto:zhaozhixuan@stumail.ysu.edu.cn">联系我</a>。</p>
+          <p data-lang="en">Allow Zhixuan Zhao to measure visits to this homepage? Tencent Cloud EdgeOne processes your network IP outside mainland China to estimate your city. The statistics store keeps the date, country or region, city, a daily code for deduplication and views until deleted, without the full IP. You can decline or turn this off at /#privacy at any time without affecting access. <a href="mailto:zhaozhixuan@stumail.ysu.edu.cn">Contact me</a> with questions.</p>
           <button type="button" value="yes"><span data-lang="zh-CN">允许统计</span><span data-lang="en">Allow</span></button>
           <button type="button" value="no"><span data-lang="zh-CN">拒绝或停用</span><span data-lang="en">Decline or turn off</span></button>
           <span role="status" aria-live="polite"></span>
@@ -312,8 +312,13 @@
             ? (cn ? '浏览器已禁止追踪' : 'Disabled by your browser')
             : (cn ? (active ? '已允许' : '未开启') : (active ? 'Enabled' : 'Off'));
         }
-        box.hidden = false;
-        box.querySelector('details').open = !choice && !disabled;
+        function showSettings() {
+          box.hidden = location.hash !== '#privacy';
+          box.querySelector('details').open = !box.hidden;
+          if (!box.hidden) box.scrollIntoView({block:'center'});
+        }
+        window.addEventListener('hashchange', showSettings);
+        showSettings();
         for (const button of box.querySelectorAll('button')) {
           button.style.cssText='color:inherit;font:inherit;cursor:pointer;border:1px solid var(--luka-hairline);border-radius:6px;padding:4px 10px;background:transparent';
           button.disabled = disabled && button.value === 'yes';
