@@ -1,0 +1,162 @@
+/* ============================================
+   Luka Homepage — warm terracotta palette, two-column layout
+   Colors and fonts live in the variables below.
+   ============================================ */
+
+:root {
+  color-scheme: light;
+  --luka-bg: #FAF9F7;
+  --luka-surface: #FFFFFF;
+  --luka-text: #3D3929;
+  --luka-heading: #2B2819;
+  --luka-secondary: #756E61;
+  --luka-accent: #C2714F;        /* decorative fills: dots, hover backgrounds */
+  --luka-accent-text: #AD5B3A;   /* text and links: higher contrast */
+  --luka-link-hover: color-mix(in srgb, var(--luka-accent-text) 84%, var(--luka-heading));
+  --luka-hover-glow: -5px 3px 18px;
+  --luka-action-hover-text: #FFFCFA;
+  --luka-accent-soft: rgba(194, 113, 79, 0.10);
+  --luka-hairline: rgba(61, 57, 41, 0.11);
+  --luka-border: rgba(194, 113, 79, 0.2);
+  --luka-card-shadow: rgba(194, 113, 79, 0.15);
+  --luka-font-serif: "Newsreader", "Songti SC", "Noto Serif SC", Georgia, serif;
+  --luka-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --luka-bg: #262624;
+    --luka-surface: #30302E;
+    --luka-text: #E8E6DC;
+    --luka-heading: #FAF9F5;
+    --luka-secondary: #B0AEA5;
+    --luka-accent: #D97757;
+    --luka-accent-text: #E49B85;
+    --luka-accent-soft: #392F2B;
+    --luka-hairline: #41413D;
+    --luka-border: #57453E;
+    --luka-card-shadow: rgba(0, 0, 0, 0.20);
+    --luka-hover-fill: #353533;
+    --luka-active-fill: #3B3B38;
+    --luka-active-text: var(--luka-heading);
+    --luka-action-fill: var(--luka-accent);
+    --luka-action-text: #141413;
+    --luka-action-hover-text: #0A0A09;
+    --luka-top-bar-fill: var(--luka-bg);
+    --luka-top-bar-filter: none;
+  }
+}
+
+/* Manual toggle */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --luka-bg: #262624;
+  --luka-surface: #30302E;
+  --luka-text: #E8E6DC;
+  --luka-heading: #FAF9F5;
+  --luka-secondary: #B0AEA5;
+  --luka-accent: #D97757;
+  --luka-accent-text: #E49B85;
+  --luka-accent-soft: #392F2B;
+  --luka-hairline: #41413D;
+  --luka-border: #57453E;
+  --luka-card-shadow: rgba(0, 0, 0, 0.20);
+  --luka-hover-fill: #353533;
+  --luka-active-fill: #3B3B38;
+  --luka-active-text: var(--luka-heading);
+  --luka-action-fill: var(--luka-accent);
+  --luka-action-text: #141413;
+  --luka-action-hover-text: #0A0A09;
+  --luka-top-bar-fill: var(--luka-bg);
+  --luka-top-bar-filter: none;
+}#optics-post {
+  --column:712px;
+  --title:var(--body-font);
+  --body-font:"Times New Roman","Songti SC",SimSun,"Noto Serif CJK SC",serif;
+  --type:16px;
+}
+#optics-post h1 {font-size:34px;line-height:1.3}
+#optics-post h2 {font-size:24px;line-height:1.4}
+#optics-post article p {line-height:1.85}
+#optics-post article p+p {margin-top:1.1em}
+#optics-post :is(.bar button,.control,.readout,.readout output,#deg,#toggle,.book figcaption,.dialog-bar) {font-size:14px}
+#optics-post .lab {background:var(--luka-surface);border-radius:var(--outer-radius)}
+#optics-post .lab-frame .outer {stroke:var(--luka-hairline)}
+#optics-post .lab-frame .inner {stroke:var(--luka-hairline)}
+/* The original plots contain dark ink and absolute intensity colours. */
+#optics-post :is(.stage,.book .art,#big) {
+  --luka-bg:#FAF9F7;--luka-text:#3D3929;--ink:var(--luka-text);
+  color-scheme:light;background-color:var(--luka-bg)
+}
+@media(max-width:600px){
+  #optics-post h1 {font-size:27px}
+  #optics-post {--inset:20px}
+}
+
+#optics-post .rail-list a {
+  -webkit-user-drag:none;
+  -webkit-user-select:text;
+  user-select:text;
+}
+#optics-post .rail-list a:is(:hover,:focus-visible) {
+  text-decoration:none;
+}
+
+@media (min-width:991px) {
+  /* Extend the scrollable box left without moving the list. */
+  #optics-post .rail {
+    box-sizing:content-box;
+    padding-left:14px;
+    translate:-14px 0;
+  }
+  #optics-post .rail-list {
+    padding-bottom:26px;
+  }
+}
+
+#optics-post #back-blog {
+  display:flex;
+  padding:7px 0;
+  margin-bottom:12px;
+  font-size:14px;
+  color:var(--sub);
+}
+/* Text links include the inline KaTeX values that change the experiment. */
+#optics-post :is(a,button) {
+  transition:color .3s ease-out,text-shadow .3s ease-out,box-shadow .3s ease-out;
+}
+#optics-post :is(a,button,#toggle,#back-blog):is(:hover,:focus-visible) {
+  color:var(--luka-link-hover);
+  text-shadow:var(--luka-hover-glow) currentColor;
+}
+@media(max-width:990px) {
+  #optics-post .rail nav {display:grid;grid-template-columns:1fr auto}
+  #optics-post #back-blog {justify-self:start;margin:0}
+  #optics-post #navbody {grid-column:1/-1}
+}
+
+#optics-post .book-actions button {
+  min-width:30px;
+  min-height:30px;
+  border-radius:50%;
+  transition:color .3s ease-out,box-shadow .3s ease-out;
+}
+#optics-post :is(#home,#toggle) svg {
+  transition:filter .3s ease-out;
+}
+#optics-post :is(#home,#toggle):is(:hover,:focus-visible) svg {
+  filter:drop-shadow(-2px 1px 4px currentColor);
+}
+#optics-post :is(.book-actions button,button.art,button#illustration):is(:hover,:focus-visible) {
+  color:var(--luka-link-hover);
+  box-shadow:var(--luka-hover-glow)
+    color-mix(in srgb,var(--luka-link-hover) var(--luka-glow-opacity,62%),transparent);
+}
+html[lang=en] #optics-post .rail-list a {overflow-wrap:anywhere}
+html[lang=en] #optics-post :is(.bar,.bar-left,.controls) {flex-wrap:wrap}
+html[lang=en] [data-copy="zh-CN"], html[lang="zh-CN"] [data-copy="en"] {display:none!important}
+#optics-post .book-actions {gap:8px}
+#optics-post .book-actions button[data-open] {order:1}
+#optics-post .book-actions button span {display:none}
+#optics-post .book-actions button svg {width:18px;height:18px}
