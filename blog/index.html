@@ -17,27 +17,99 @@
 
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiNjMjcxNGYiLz4KICA8cGF0aCBkPSJNMjAgMThoMjRMMjAgNDZoMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjhmMiIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" type="image/svg+xml">
 
-  <!-- Apply the saved theme before first paint to avoid a light/dark flash -->
-  <script>
-    (function() {
-      var saved = null;
-      var incoming = new URLSearchParams(location.search).get('theme');
-      var hasTheme = incoming === 'light' || incoming === 'dark';
-      try {
-        saved = localStorage.getItem('theme');
-        if (hasTheme && (!saved || (location.protocol === 'file:' &&
-            performance.getEntriesByType('navigation')[0]?.type === 'navigate'))) {
-          saved = incoming;
-          localStorage.setItem('theme', saved);
-        }
-      } catch (e) {
-        if (hasTheme) saved = incoming;
-      }
-      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-      document.documentElement.classList.add('js');
-    })();
-  </script>
+  <!-- theme:start -->
+<meta name="color-scheme" content="light dark">
+<style>
+:root[data-theme="light"] { color-scheme: only light; }
+:root[data-theme="dark"] { color-scheme: only dark; }
+:root[data-theme="dark"] #themeToggle .fa-moon,
+:root:not([data-theme="dark"]) #themeToggle .fa-sun { display:none; }
+#themeToggle { touch-action:manipulation; }
+</style>
+<script>// Inlined in the head of the homepage and blog before the first paint.
+(function () {
+  const root = document.documentElement;
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const file = location.protocol === 'file:';
+  const url = new URL(location.href);
+  const valid = value => value === 'dark' || value === 'light';
+  let blocked = false;
+  let preference = null;
+
+  function readPreference() {
+    try {
+      const saved = localStorage.getItem('theme');
+      return valid(saved) ? saved : null;
+    } catch {
+      blocked = true;
+      return null;
+    }
+  }
+
+  function savePreference(value) {
+    preference = value;
+    try {
+      localStorage.setItem('theme', value);
+      blocked = localStorage.getItem('theme') !== value;
+    } catch {
+      blocked = true;
+    }
+  }
+
+  preference = readPreference();
+  const incoming = url.searchParams.get('theme');
+  if (valid(incoming) && (!preference || file)) savePreference(incoming);
+
+  // Preserve old bookmarks, including article fragments and tag filters.
+  if (!file && url.pathname.endsWith('/index.html')) {
+    url.pathname = url.pathname.slice(0, -'index.html'.length);
+    try { history.replaceState(history.state, '', url.href); } catch {}
+  }
+
+  function applyTheme() {
+    const mode = preference || (system.matches ? 'dark' : 'light');
+    root.dataset.theme = mode;
+    const button = document.getElementById('themeToggle');
+    if (!button) return;
+    button.setAttribute('aria-pressed', String(mode === 'dark'));
+    window.dispatchEvent(new Event('blog-theme'));
+
+    // Only local files need explicit filenames. Without storage, pass the choice on navigation.
+    if (!file && !blocked) return;
+    for (const link of document.querySelectorAll('a[data-page]')) {
+      const page = new URL(link.href);
+      if (file && page.pathname.endsWith('/')) page.pathname += 'index.html';
+      if (preference) page.searchParams.set('theme', mode);
+      link.href = page.href;
+    }
+  }
+
+  root.classList.add('js');
+  applyTheme();
+  document.addEventListener('DOMContentLoaded', () => {
+    const button = document.getElementById('themeToggle');
+    button.addEventListener('click', () => {
+      savePreference(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      applyTheme();
+    });
+    applyTheme();
+  });
+  function restore() {
+    if (!blocked) {
+      const saved = readPreference();
+      if (!blocked) preference = saved;
+    }
+    applyTheme();
+  }
+  window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+  window.addEventListener('storage', event => {
+    if (event.key === 'theme' || event.key === null) restore();
+  });
+  function followSystem() { if (!preference) applyTheme(); }
+  if (system.addEventListener) system.addEventListener('change', followSystem);
+  else system.addListener(followSystem);
+})();
+</script><!-- theme:end -->
 
   <style>/* ============================================
    Luka Homepage — warm terracotta palette, two-column layout
@@ -1715,7 +1787,35 @@ body.theme-luka .exp-title a {
   });
 })();
 </script>
-<style>body.page-blog [hidden]{display:none!important}body.page-blog .blog-main{min-height:0}</style><style>
+<style>body.page-blog [hidden]{display:none!important}body.page-blog .blog-main{min-height:0}</style><style>#optics {
+  position:fixed; inset:60px 0 0; z-index:900; background:var(--luka-bg);
+}
+#optics-frame {width:100%;height:100%;display:block;border:0}
+#optics-intro {
+  position:absolute; inset:0; z-index:1; overflow:auto;
+  background:var(--luka-bg); color:var(--luka-text);
+}
+#optics-intro .opening {
+  max-width:calc(934px + clamp(40px,5.6vw,86px)); width:88%;
+  margin:auto; padding:clamp(42px,5vw,80px) 0;
+  display:grid;grid-template-columns:222px minmax(0,712px); gap:clamp(40px,5.6vw,86px);
+}
+#optics-intro article {font:16px/1.85 "Times New Roman","Songti SC",SimSun,"Noto Serif CJK SC",serif}
+#optics-intro h1 {font-size:34px;font-weight:600;line-height:1.3;letter-spacing:-.01em;margin:0 0 21px;color:var(--luka-heading)}
+#optics-intro p {margin:0;line-break:strict;text-wrap:pretty}
+#optics-intro .katex-html {display:none}
+#optics-intro a {color:var(--luka-secondary);font-size:14px;line-height:38px;align-self:start}
+#optics-retry {display:block;margin:20px auto;color:var(--luka-accent-text);background:none;border:0;cursor:pointer}
+@media(max-width:1140px){
+  #optics-intro .opening {width:90.4%;grid-template-columns:204px minmax(0,712px);gap:4vw}
+}
+@media(max-width:990px){
+  #optics-intro .opening {display:block;width:min(90.5%,712px);padding:20px 0}
+  #optics-intro article {margin-top:18px}
+}
+@media(max-width:740px){#optics-intro .opening {width:calc(100% - 36px)}}
+@media(max-width:600px){#optics-intro h1 {font-size:27px}}
+</style><style>
 @font-face{font-family:LengthMath;src:url("math/fonts/KaTeX_Math-Italic.woff2") format("woff2");font-style:italic;font-display:swap}
 .post-item-desc .string-length{font:italic 1.07em/1 LengthMath,serif}
 </style><!-- selection:start --><style>
@@ -1729,7 +1829,7 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
       event.preventDefault();
   }, true);
   document.addEventListener('pointerdown', event => {
-    press = event.button === 0 ? [event.clientX, event.clientY] : null;
+    press = event.pointerType === 'mouse' && event.button === 0 ? [event.clientX, event.clientY] : null;
   }, true);
   document.addEventListener('pointercancel', () => { press = null; }, true);
   document.addEventListener('click', event => {
@@ -1748,7 +1848,7 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
   <nav class="top-nav" aria-label="Main navigation" data-label-en="Main navigation" data-label-zh="主导航">
     <div class="nav-container">
       <div class="nav-left">
-        <a href="../index.html"><span data-lang="en">Home</span><span data-lang="zh-CN">首页</span></a>
+        <a data-page href="../"><span data-lang="en">Home</span><span data-lang="zh-CN">首页</span></a>
       </div>
       <div class="nav-right">
         <a class="nav-link active" href="#list" aria-current="page"><span data-lang="en">Blog</span><span data-lang="zh-CN">博客</span></a>
@@ -1759,7 +1859,7 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
         </button>
         <button type="button" id="themeToggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle theme"
                 data-label-en="Toggle theme" data-label-zh="切换明暗主题">
-          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon" aria-hidden="true"></i><i class="fa-solid fa-sun" aria-hidden="true"></i>
         </button>
       </div>
     </div>
@@ -1790,12 +1890,12 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
             </span>
           </div>
         </li>
-      <li><div class="post-item"><time class="post-item-date" datetime="2026-12-12"><a class="post-item-text" href="peps/index.html">12-12</a></time>
- <span class="post-item-body"><a class="post-copy" href="peps/index.html">
+      <li><div class="post-item"><time class="post-item-date" datetime="2026-12-12"><a class="post-item-text" data-page href="peps/">12-12</a></time>
+ <span class="post-item-body"><a class="post-copy" data-page href="peps/">
  <span class="post-item-title"><span class="post-item-text"><span data-lang="zh-CN">用 quimb 画出周期 PEPS 的收缩过程</span><span data-lang="en">Drawing a periodic PEPS contraction with quimb</span></span></span>
  <span class="post-item-desc"><span class="post-item-text"><span data-lang="zh-CN">从整张格点网络到两格点约化密度矩阵</span><span data-lang="en">From a periodic lattice to a two-site reduced density matrix</span></span></span></a>
- <span class="item-topics"><a class="post-item-text" href="#tag=%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE" data-topic="科研绘图"><span data-lang="zh-CN">科研绘图</span><span data-lang="en">Scientific figures</span></a></span></span></div></li><li><div class="post-item"><time class="post-item-date" datetime="2026-11-20"><a class="post-item-text" href="string/index.html">11-20</a></time>
- <span class="post-item-body"><a class="post-copy" href="string/index.html">
+ <span class="item-topics"><a class="post-item-text" href="#tag=%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE" data-topic="科研绘图"><span data-lang="zh-CN">科研绘图</span><span data-lang="en">Scientific figures</span></a></span></span></div></li><li><div class="post-item"><time class="post-item-date" datetime="2026-11-20"><a class="post-item-text" data-page href="string/">11-20</a></time>
+ <span class="post-item-body"><a class="post-copy" data-page href="string/">
  <span class="post-item-title"><span class="post-item-text"><span data-lang="zh-CN"><span style="white-space:nowrap">数学物理方法例题</span><wbr><span style="white-space:nowrap">—LaTex练习</span></span><span data-lang="en">Mathematical Physics — A LaTeX Exercise</span></span></span>
  <span class="post-item-desc"><span class="post-item-text"><span data-lang="zh-CN">长度为 <var class="string-length">l</var> 的阻尼弦的受迫振动问题</span><span data-lang="en">Forced vibrations of a damped string of length <var class="string-length">l</var></span></span></span></a>
  <span class="item-topics"><a class="post-item-text" href="#tag=%E5%AD%A6%E4%B9%A0" data-topic="学习"><span data-lang="zh-CN">学习</span><span data-lang="en">Study</span></a></span></span></div></li></ul>
@@ -1846,122 +1946,158 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
   restore();
 })();
 </script>
-  </div><section hidden id="optics"><div class="optics-reader" style="position:fixed;inset:60px 0 0;z-index:900;background:var(--luka-bg);display:flex;flex-direction:column"><iframe title="光学实验" id="optics-frame" allowfullscreen style="width:100%;display:block;border:0;flex:1;min-height:0"></iframe>
-
-<script>
-(()=>{
- const frame=document.getElementById('optics-frame');
- const section=frame.closest('section');
- const theme=()=>document.documentElement.dataset.theme||'light';
- const syncTheme=()=>frame.contentWindow?.postMessage({theme:theme(),lang:document.documentElement.lang},'*');
- document.addEventListener('localechange',syncTheme);
- window.addEventListener('blog-theme',syncTheme);
- frame.addEventListener('load',syncTheme);
-
- function openExperiment(i){
-   const url='optics/'+(i+1)+'.html?'+theme()+'&'+document.documentElement.lang;
-   frame.src=url;
- }
- window.addEventListener('message',event=>{
-   if(event.source!==frame.contentWindow||event.origin!==location.origin)return;
-   if(event.data?.backToBlog){
-     const tag=document.querySelector('.topic-filters [aria-pressed="true"]')?.dataset.topic;
-     if(section)location.hash=tag?'tag='+encodeURIComponent(tag):'list';
-     else location.href='../index.html';
-     return;
-   }
-   const i=event.data?.experiment;
-   if(Number.isInteger(i) && i>=0 && i<10) openExperiment(i);
- });
- function sync(){
-   if(location.hash==='#optics'){
-     if(!frame.hasAttribute('src'))openExperiment(0);
-   }else{frame.removeAttribute('src')}
- }
- window.addEventListener('hashchange',sync);
- sync();
-})();
-</script></div></section></main>
-<script>
-(() => {
- // Relative fragments in srcdoc otherwise resolve against the embedding page.
- document.addEventListener('click',event=>{
-   const link=event.target.closest('a[href^="#"]');
-   if(!link||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-   event.preventDefault();
-   location.hash=link.getAttribute('href').slice(1);
- });
- const list=document.getElementById('list');
- const pages=[...document.querySelectorAll('section#optics')];
- const route=()=>{
-   const current=pages.find(page=>page.id===location.hash.slice(1));
-   list.hidden=!!current;
-   for(const page of pages)page.hidden=page!==current;
-   window.scrollTo(0,0);
- };
- window.addEventListener('hashchange',route);
- route();
-})();
-</script>
-
-  <script>// Theme toggle shared by every page. The initial theme is applied by a tiny
-// inline script in <head> so the page never flashes the wrong colors.
-(function() {
+  </div>
+  <section hidden id="optics">
+    <div id="optics-intro">
+      <div class="opening">
+        <a href="#list">← <span data-lang="zh-CN">返回博客</span><span data-lang="en">Back to blog</span></a>
+        <article></article>
+      </div>
+      <button id="optics-retry" type="button" hidden><span data-lang="zh-CN">重新加载实验</span><span data-lang="en">Retry experiment</span></button>
+    </div>
+    <template data-opening>
+<header>
+<h1><span data-lang="zh-CN">双光束干涉</span><span data-lang="en">Two-beam interference</span></h1>
+</header>
+<p><span data-lang="zh-CN">把一束单色平面波分成两束，让它们在空气中从不同方向照到观察屏上。每束光单独照射时，照亮的区域内光强均匀。两束光同时照射时，重叠区域内却出现了明暗相间的条纹。</span><span data-lang="en">Split a monochromatic plane wave into two beams and direct them onto a screen at different angles. Each beam alone illuminates the screen uniformly. Where they overlap, bright and dark fringes appear.</span></p>
+</template><template data-opening>
+<header>
+<h1><span data-lang="zh-CN">多光束干涉</span><span data-lang="en">Multiple-beam interference</span></h1>
+</header>
+<p><span data-lang="zh-CN">让 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> 束同频率、同振动方向的相干光在 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> 点相遇。每束光的振幅都是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span>，后一束光的相位总比前一束多 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span>。例如，四束光的相位依次为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\phi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ϕ</span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>+</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">\phi+\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ϕ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>+</mo><mn>2</mn><mi>δ</mi></mrow><annotation encoding="application/x-tex">\phi+2\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ϕ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>+</mo><mn>3</mn><mi>δ</mi></mrow><annotation encoding="application/x-tex">\phi+3\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ϕ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">3</span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span>。观察屏上各点的 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span> 不同，因而会出现明暗相间的条纹。</span><span data-lang="en">Let N equally polarized coherent waves meet at P. Each has amplitude A and a constant phase increment δ relative to the preceding wave. The phase increment varies across the screen.</span></p>
+</template><template data-opening>
+<header>
+<h1><span data-lang="zh-CN">杨氏双孔干涉</span><span data-lang="en">Young’s double-pinhole experiment</span></h1>
+</header>
+<p><span data-lang="zh-CN">单色光先通过小孔 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span>，再照到另一块屏上的两个圆孔 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">S_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">S_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。两个圆孔从同一球面波前上取出两束相干光。两束光在远处的观察屏上重叠，形成一组明暗相间的条纹。</span><span data-lang="en">Light from one pinhole illuminates two smaller openings on the same wavefront. Their spherical waves overlap on a distant screen and form alternating bright and dark fringes.</span></p>
+</template><template data-opening>
+<header>
+<h1><span data-lang="zh-CN">迈克尔逊干涉</span><span data-lang="en">Michelson interferometer</span></h1>
+</header>
+<p><span data-lang="zh-CN">迈克尔逊干涉仪用一块半透半反的玻璃板把入射光分成两束。两束光分别到达两面反射镜，沿各自的光路返回，再会合到同一观察方向。移动其中一面反射镜，就能改变两束光的光程差，使观察到的干涉条纹移动。</span><span data-lang="en">A beam splitter sends light to two mirrors. The returning beams recombine. Moving one mirror changes their optical path difference and shifts the fringes.</span></p>
+</template><template data-opening>
+<header>
+<h1><span data-lang="zh-CN">法布里–珀罗干涉</span><span data-lang="en">Fabry–Pérot interferometer</span></h1>
+</header>
+<p><span data-lang="zh-CN">把两块玻璃板相对放置，在相向的两个平面上各镀一层能反射部分光、透过其余光的薄膜。光在两层膜之间来回反射，每次到达第二层膜时都有一部分透出。用透镜把沿同一方向透出的光会聚起来，就能在焦平面上看到明暗相间的同心圆环。</span><span data-lang="en">Two partially reflecting films face each other. Light emerges after successive round trips. A lens combines beams traveling in the same direction to form concentric rings.</span></p>
+</template><template data-opening>
+<header>
+<h1><span data-lang="zh-CN">菲涅耳圆孔衍射</span><span data-lang="en">Fresnel diffraction by a circular aperture</span></h1>
+</header>
+<p><span data-lang="zh-CN">让一束单色平行光垂直照射小圆孔，把观察屏放在圆孔后面。沿光轴移动观察屏，屏上的亮环和暗环会改变大小。即使光源和圆孔都没有变，正对孔心的那一点也会时而亮、时而暗。</span><span data-lang="en">Illuminate a circular aperture with a plane wave. As the screen moves along the axis, the rings change size and their center alternates between bright and dark.</span></p>
+</template><template data-opening>
+<header>
+<h1><span data-lang="zh-CN">菲涅耳方孔衍射</span><span data-lang="en">Fresnel diffraction by a square aperture</span></h1>
+</header>
+<p><span data-lang="zh-CN">用单色平行光垂直照射一个正方形小孔，在孔后放置与孔面平行的观察屏。靠近方孔时，屏上可以看到大致呈方形的亮区。细看亮区内部，明暗条纹分别沿两组对边展开，在横、竖亮纹相交的地方出现一排排亮斑。</span><span data-lang="en">A square aperture produces a roughly square patch of light on a nearby screen. Horizontal and vertical fringes intersect in rows of bright spots.</span></p>
+</template><template data-opening>
+<header>
+<h1><span data-lang="zh-CN">菲涅耳圆盘衍射</span><span data-lang="en">Fresnel diffraction by a disk</span></h1>
+</header>
+<p><span data-lang="zh-CN">在一束单色平行光中放入一块不透明的小圆盘，让盘面垂直于光的传播方向。圆盘挡住了沿光轴直达观察屏的光，圆形阴影正中央却出现了一个亮点。这个亮点叫作泊松亮斑。</span><span data-lang="en">An opaque disk blocks a plane wave, yet a bright point appears at the center of its shadow. This is the Poisson spot.</span></p>
+</template><template data-opening>
+<header>
+<h1><span data-lang="zh-CN">单缝夫琅禾费衍射</span><span data-lang="en">Single-slit Fraunhofer diffraction</span></h1>
+</header>
+<p><span data-lang="zh-CN">用单色平行光垂直照射一条狭缝，在缝后放一块会聚透镜。观察透镜的后焦面，可以看到中央有一条宽而亮的条纹，两边各有一列较窄的亮纹，越往外越暗。把狭缝收窄，中央亮纹反而变宽了。</span><span data-lang="en">Illuminate a narrow slit with a plane wave and observe the back focal plane of a converging lens. Narrowing the slit broadens the central bright fringe.</span></p>
+</template><template data-opening>
+<header>
+<h1><span data-lang="zh-CN">圆孔夫琅禾费衍射</span><span data-lang="en">Fraunhofer diffraction by a circular aperture</span></h1>
+</header>
+<p><span data-lang="zh-CN">用单色平面波垂直照射一个小圆孔，在孔后放一块会聚透镜。透镜的后焦面上，中央是一块明亮的圆斑，周围是一圈圈越来越暗的细环。第一道暗环所围成的中央亮斑叫做艾里斑。</span><span data-lang="en">A plane wave passing through a circular aperture produces a bright central disk surrounded by faint rings. The first dark ring bounds the Airy disk.</span></p>
+</template>
+  </section>
+</main>
+<script>(() => {
   const root = document.documentElement;
-  const themeToggle = document.getElementById('themeToggle');
-  const icon = themeToggle.querySelector('i');
+  const list = document.getElementById('list');
+  const reader = document.getElementById('optics');
+  const intro = document.getElementById('optics-intro');
+  const retry = document.getElementById('optics-retry');
+  const openings = document.querySelectorAll('template[data-opening]');
+  let frame, retryTimer;
 
-  // Local file previews may have separate storage for each document.
-  let storageFailed = false;
-  function syncLinks() {
-    let carryTheme = storageFailed || location.protocol === 'file:';
-    try {
-      const saved = localStorage.getItem('theme');
-      carryTheme ||= saved !== null && saved !== root.dataset.theme;
-    } catch { carryTheme = true; }
-    for (const link of document.querySelectorAll('a[href*="index.html"]')) {
-      const url = new URL(link.href);
-      if (url.origin !== location.origin || !url.pathname.endsWith('/index.html')) continue;
-      if (carryTheme) url.searchParams.set('theme', root.dataset.theme);
-      else url.searchParams.delete('theme');
-      link.href = url.href;
+  function syncTheme() {
+    if (!frame) return;
+    frame.title = root.lang === 'en' ? 'Optics experiments' : '光学实验';
+    frame.contentWindow.postMessage({theme:root.dataset.theme, lang:root.lang}, '*');
+  }
+  function showArticle() {
+    clearTimeout(retryTimer);
+    intro.hidden = true;
+    frame.removeAttribute('aria-hidden');
+  }
+  function openExperiment(index) {
+    clearTimeout(retryTimer);
+    if (frame) frame.remove();
+    intro.querySelector('article').replaceChildren(openings[index].content.cloneNode(true));
+    intro.hidden = false;
+    retry.hidden = true;
+    retry.onclick = () => openExperiment(index);
+    retryTimer = setTimeout(() => { retry.hidden = false; }, 12000);
+
+    // Set src before insertion so there is no about:blank entry to go back to.
+    frame = document.createElement('iframe');
+    frame.id = 'optics-frame';
+    frame.allowFullscreen = true;
+    frame.setAttribute('aria-hidden', 'true');
+    frame.src = 'optics/' + (index + 1) + '.html?v=2&' + root.dataset.theme + '&' + root.lang;
+    frame.addEventListener('load', syncTheme);
+    reader.append(frame);
+    syncTheme();
+  }
+  function route() {
+    const active = location.hash === '#optics';
+    list.hidden = active;
+    reader.hidden = !active;
+    if (active && !frame) openExperiment(0);
+    if (!active && frame) {
+      clearTimeout(retryTimer);
+      frame.remove();
+      frame = null;
+    }
+  }
+  function backToList() {
+    if (history.state && history.state.fromBlog) {
+      history.back();
+    } else {
+      history.replaceState(null, '', location.href.split('#')[0]);
+      route();
     }
   }
 
-  function restoreTheme() {
-    let saved;
-    try { saved = localStorage.getItem('theme'); } catch { return; }
-    if (saved === 'dark' || saved === 'light') setTheme(saved === 'dark');
-  }
-  window.addEventListener('pageshow', event => { if (event.persisted) restoreTheme(); });
-  window.addEventListener('storage', event => { if (event.key === 'theme') restoreTheme(); });
-
-  function setTheme(isDark) {
-    root.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    icon.classList.toggle('fa-sun', isDark);window.dispatchEvent(new Event('blog-theme'));
-    icon.classList.toggle('fa-moon', !isDark);
-    syncLinks();
-  }
-
-  setTheme(root.getAttribute('data-theme') === 'dark');
-
-  themeToggle.addEventListener('click', () => {
-    const isDark = root.getAttribute('data-theme') !== 'dark';
-    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) { storageFailed = true; }
-    setTheme(isDark);
-  });
-
-  // Listen for system theme changes if no saved preference
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    let saved = null;
-    try { saved = localStorage.getItem('theme'); } catch (err) {}
-    if (!saved) {
-      setTheme(e.matches);
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href="#optics"], a[href="#list"]');
+    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (link.hash === '#optics') {
+      event.preventDefault();
+      history.pushState({fromBlog:true}, '', '#optics');
+      route();
+    } else if (frame) {
+      event.preventDefault();
+      backToList();
     }
   });
+  window.addEventListener('message', event => {
+    if (!frame || event.source !== frame.contentWindow) return;
+    if (location.protocol !== 'file:' && event.origin !== location.origin) return;
+    if (event.data?.articleReady) {
+      syncTheme();
+      showArticle();
+    } else if (event.data?.backToBlog) {
+      backToList();
+    } else {
+      const index = event.data?.experiment;
+      if (Number.isInteger(index) && index >= 0 && index < openings.length) openExperiment(index);
+    }
+  });
+  document.addEventListener('localechange', syncTheme);
+  window.addEventListener('blog-theme', syncTheme);
+  window.addEventListener('popstate', route);
+  window.addEventListener('hashchange', route);
+  window.addEventListener('pageshow', route);
+  route();
 })();
 </script>
-
 </body>
-
 </html>

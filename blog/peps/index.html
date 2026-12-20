@@ -17,27 +17,99 @@
 
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiNjMjcxNGYiLz4KICA8cGF0aCBkPSJNMjAgMThoMjRMMjAgNDZoMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZjhmMiIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==" type="image/svg+xml">
 
-  <!-- Apply the saved theme before first paint to avoid a light/dark flash -->
-  <script>
-    (function() {
-      var saved = null;
-      var incoming = new URLSearchParams(location.search).get('theme');
-      var hasTheme = incoming === 'light' || incoming === 'dark';
-      try {
-        saved = localStorage.getItem('theme');
-        if (hasTheme && (!saved || (location.protocol === 'file:' &&
-            performance.getEntriesByType('navigation')[0]?.type === 'navigate'))) {
-          saved = incoming;
-          localStorage.setItem('theme', saved);
-        }
-      } catch (e) {
-        if (hasTheme) saved = incoming;
-      }
-      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-      document.documentElement.classList.add('js');
-    })();
-  </script>
+  <!-- theme:start -->
+<meta name="color-scheme" content="light dark">
+<style>
+:root[data-theme="light"] { color-scheme: only light; }
+:root[data-theme="dark"] { color-scheme: only dark; }
+:root[data-theme="dark"] #themeToggle .fa-moon,
+:root:not([data-theme="dark"]) #themeToggle .fa-sun { display:none; }
+#themeToggle { touch-action:manipulation; }
+</style>
+<script>// Inlined in the head of the homepage and blog before the first paint.
+(function () {
+  const root = document.documentElement;
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const file = location.protocol === 'file:';
+  const url = new URL(location.href);
+  const valid = value => value === 'dark' || value === 'light';
+  let blocked = false;
+  let preference = null;
+
+  function readPreference() {
+    try {
+      const saved = localStorage.getItem('theme');
+      return valid(saved) ? saved : null;
+    } catch {
+      blocked = true;
+      return null;
+    }
+  }
+
+  function savePreference(value) {
+    preference = value;
+    try {
+      localStorage.setItem('theme', value);
+      blocked = localStorage.getItem('theme') !== value;
+    } catch {
+      blocked = true;
+    }
+  }
+
+  preference = readPreference();
+  const incoming = url.searchParams.get('theme');
+  if (valid(incoming) && (!preference || file)) savePreference(incoming);
+
+  // Preserve old bookmarks, including article fragments and tag filters.
+  if (!file && url.pathname.endsWith('/index.html')) {
+    url.pathname = url.pathname.slice(0, -'index.html'.length);
+    try { history.replaceState(history.state, '', url.href); } catch {}
+  }
+
+  function applyTheme() {
+    const mode = preference || (system.matches ? 'dark' : 'light');
+    root.dataset.theme = mode;
+    const button = document.getElementById('themeToggle');
+    if (!button) return;
+    button.setAttribute('aria-pressed', String(mode === 'dark'));
+    window.dispatchEvent(new Event('blog-theme'));
+
+    // Only local files need explicit filenames. Without storage, pass the choice on navigation.
+    if (!file && !blocked) return;
+    for (const link of document.querySelectorAll('a[data-page]')) {
+      const page = new URL(link.href);
+      if (file && page.pathname.endsWith('/')) page.pathname += 'index.html';
+      if (preference) page.searchParams.set('theme', mode);
+      link.href = page.href;
+    }
+  }
+
+  root.classList.add('js');
+  applyTheme();
+  document.addEventListener('DOMContentLoaded', () => {
+    const button = document.getElementById('themeToggle');
+    button.addEventListener('click', () => {
+      savePreference(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      applyTheme();
+    });
+    applyTheme();
+  });
+  function restore() {
+    if (!blocked) {
+      const saved = readPreference();
+      if (!blocked) preference = saved;
+    }
+    applyTheme();
+  }
+  window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+  window.addEventListener('storage', event => {
+    if (event.key === 'theme' || event.key === null) restore();
+  });
+  function followSystem() { if (!preference) applyTheme(); }
+  if (system.addEventListener) system.addEventListener('change', followSystem);
+  else system.addListener(followSystem);
+})();
+</script><!-- theme:end -->
 
   <style>/* ============================================
    Luka Homepage — warm terracotta palette, two-column layout
@@ -1849,7 +1921,7 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
       event.preventDefault();
   }, true);
   document.addEventListener('pointerdown', event => {
-    press = event.button === 0 ? [event.clientX, event.clientY] : null;
+    press = event.pointerType === 'mouse' && event.button === 0 ? [event.clientX, event.clientY] : null;
   }, true);
   document.addEventListener('pointercancel', () => { press = null; }, true);
   document.addEventListener('click', event => {
@@ -1868,10 +1940,10 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
   <nav class="top-nav" aria-label="Main navigation" data-label-en="Main navigation" data-label-zh="主导航">
     <div class="nav-container">
       <div class="nav-left">
-        <a href="../../index.html"><span data-lang="en">Home</span><span data-lang="zh-CN">首页</span></a>
+        <a data-page href="../../"><span data-lang="en">Home</span><span data-lang="zh-CN">首页</span></a>
       </div>
       <div class="nav-right">
-        <a class="nav-link active" href="../index.html" aria-current="page"><span data-lang="en">Blog</span><span data-lang="zh-CN">博客</span></a>
+        <a class="nav-link active" data-page href="../" aria-current="page"><span data-lang="en">Blog</span><span data-lang="zh-CN">博客</span></a>
         <a class="nav-link" href="../../assets/cv/zhixuan-zhao-en.pdf" hreflang="en" target="_blank" rel="noopener"><span data-lang="en">CV</span><span data-lang="zh-CN">简历</span></a>
         <button type="button" id="languageToggle" class="nav-link language-toggle" aria-label="Switch to Chinese"
                 data-label-en="Switch to Chinese" data-label-zh="切换到英文" hidden>
@@ -1879,17 +1951,17 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
         </button>
         <button type="button" id="themeToggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle theme"
                 data-label-en="Toggle theme" data-label-zh="切换明暗主题">
-          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon" aria-hidden="true"></i><i class="fa-solid fa-sun" aria-hidden="true"></i>
         </button>
       </div>
     </div>
   </nav>
 
   <main class="blog-main reader"><aside class="rail"><nav aria-label="目录" data-label-zh="目录" data-label-en="Contents">
- <a class="post-back" href="../index.html">← <span data-lang="zh-CN">返回博客</span><span data-lang="en">Back to blog</span></a>
+ <a class="post-back" data-page href="../">← <span data-lang="zh-CN">返回博客</span><span data-lang="en">Back to blog</span></a>
  <button id="contents-toggle" type="button" aria-expanded="false" aria-controls="sections"><span data-lang="zh-CN">目录</span><span data-lang="en">Contents</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" stroke="currentColor" fill="none" stroke-width="1.5"/></svg></button>
  <ol id="sections"><li><a href="#section-1"><b>01</b><span data-lang="zh-CN">周期边界</span><span data-lang="en">Periodic boundaries</span></a></li><li><a href="#section-2"><b>02</b><span data-lang="zh-CN">标出键权重</span><span data-lang="en">Bond weights</span></a></li><li><a href="#section-3"><b>03</b><span data-lang="zh-CN">截取有限簇</span><span data-lang="en">Cut out a cluster</span></a></li><li><a href="#section-4"><b>04</b><span data-lang="zh-CN">吸收权重</span><span data-lang="en">Absorb the weights</span></a></li><li><a href="#section-5"><b>05</b><span data-lang="zh-CN">对环境取迹</span><span data-lang="en">Trace out the environment</span></a></li><li><a href="#section-6"><b>06</b><span data-lang="zh-CN">建立左右环境</span><span data-lang="en">Initialize the boundaries</span></a></li><li><a href="#section-7"><b>07</b><span data-lang="zh-CN">吸收 ket 层</span><span data-lang="en">Absorb the ket layer</span></a></li><li><a href="#section-8"><b>08</b><span data-lang="zh-CN">吸收 bra 层</span><span data-lang="en">Absorb the bra layer</span></a></li><li><a href="#section-9"><b>09</b><span data-lang="zh-CN">留下梯形网络</span><span data-lang="en">Reduce to a ladder</span></a></li><li><a href="#section-10"><b>10</b><span data-lang="zh-CN">收缩得到约化密度矩阵</span><span data-lang="en">Contract to the reduced density matrix</span></a></li></ol></nav></aside><article class="post">
- <header class="post-header"><h1 class="post-title"><span data-lang="zh-CN">用 quimb 画出周期 PEPS 的收缩过程</span><span data-lang="en">Drawing a periodic PEPS contraction with quimb</span></h1><p class="post-meta"><time datetime="2026-12-12">2026-12-12</time><a class="post-tag" href="../index.html#tag=%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE" data-topic="科研绘图"><span data-lang="zh-CN">科研绘图</span><span data-lang="en">Scientific figures</span></a></p></header><style>.diagram-viewport {
+ <header class="post-header"><h1 class="post-title"><span data-lang="zh-CN">用 quimb 画出周期 PEPS 的收缩过程</span><span data-lang="en">Drawing a periodic PEPS contraction with quimb</span></h1><p class="post-meta"><time datetime="2026-12-12">2026-12-12</time><a class="post-tag" data-page href="../#tag=%E7%A7%91%E7%A0%94%E7%BB%98%E5%9B%BE" data-topic="科研绘图"><span data-lang="zh-CN">科研绘图</span><span data-lang="en">Scientific figures</span></a></p></header><style>.diagram-viewport {
   overflow: auto;
   margin: 1.2em 0;
   --wire: #191919;
@@ -33399,64 +33471,5 @@ z
   window.addEventListener('resize',mark);
   locale();
 })();
-</script><script>// Theme toggle shared by every page. The initial theme is applied by a tiny
-// inline script in <head> so the page never flashes the wrong colors.
-(function() {
-  const root = document.documentElement;
-  const themeToggle = document.getElementById('themeToggle');
-  const icon = themeToggle.querySelector('i');
-
-  // Local file previews may have separate storage for each document.
-  let storageFailed = false;
-  function syncLinks() {
-    let carryTheme = storageFailed || location.protocol === 'file:';
-    try {
-      const saved = localStorage.getItem('theme');
-      carryTheme ||= saved !== null && saved !== root.dataset.theme;
-    } catch { carryTheme = true; }
-    for (const link of document.querySelectorAll('a[href*="index.html"]')) {
-      const url = new URL(link.href);
-      if (url.origin !== location.origin || !url.pathname.endsWith('/index.html')) continue;
-      if (carryTheme) url.searchParams.set('theme', root.dataset.theme);
-      else url.searchParams.delete('theme');
-      link.href = url.href;
-    }
-  }
-
-  function restoreTheme() {
-    let saved;
-    try { saved = localStorage.getItem('theme'); } catch { return; }
-    if (saved === 'dark' || saved === 'light') setTheme(saved === 'dark');
-  }
-  window.addEventListener('pageshow', event => { if (event.persisted) restoreTheme(); });
-  window.addEventListener('storage', event => { if (event.key === 'theme') restoreTheme(); });
-
-  function setTheme(isDark) {
-    root.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    icon.classList.toggle('fa-sun', isDark);window.dispatchEvent(new Event('blog-theme'));
-    icon.classList.toggle('fa-moon', !isDark);
-    syncLinks();
-  }
-
-  setTheme(root.getAttribute('data-theme') === 'dark');
-
-  themeToggle.addEventListener('click', () => {
-    const isDark = root.getAttribute('data-theme') !== 'dark';
-    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) { storageFailed = true; }
-    setTheme(isDark);
-  });
-
-  // Listen for system theme changes if no saved preference
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    let saved = null;
-    try { saved = localStorage.getItem('theme'); } catch (err) {}
-    if (!saved) {
-      setTheme(e.matches);
-    }
-  });
-})();
-</script>
-
-</body>
-
+</script></body>
 </html>

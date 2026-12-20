@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>双光束干涉</title>
 <meta name="description" content="两束等强相干平面波的光强分布与条纹间距。">
@@ -9,6 +10,7 @@
 <link rel="stylesheet" href="style-ddf3427f2d.css">
 <link rel="stylesheet" href="style-48e8c83310.css">
 <link rel="stylesheet" href="style-30e279c47d.css">
+<link rel="preload" as="script" href="simulation-5a630be8e6.js">
 <script>
 document.documentElement.dataset.theme=(location.search.includes('dark')?'dark':'light');
 function language(lang){
@@ -47,7 +49,7 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
       event.preventDefault();
   }, true);
   document.addEventListener('pointerdown', event => {
-    press = event.button === 0 ? [event.clientX, event.clientY] : null;
+    press = event.pointerType === 'mouse' && event.button === 0 ? [event.clientX, event.clientY] : null;
   }, true);
   document.addEventListener('pointercancel', () => { press = null; }, true);
   document.addEventListener('click', event => {
@@ -61,6 +63,9 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
   }, true);
 })();
 </script><style>
+    :root[data-theme="light"] { color-scheme:only light; }
+    :root[data-theme="dark"] { color-scheme:only dark; }
+    #optics-post :is(.stage,.book .art,#big) { color-scheme:only light; }
     #optics-post #viewer #enlarge { display:none; }
     #optics-post h1, #optics-post h2 { font-family:var(--body-font); }
     </style><!-- selection:end --></head>
@@ -259,6 +264,8 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </main>
 <script defer src="simulation-5a630be8e6.js" onerror="labError()"></script>
 <script>
+// The article and its navigation are ready before the deferred simulation runs.
+if (parent !== window) parent.postMessage({articleReady:true}, '*');
 document.getElementById('back-blog').addEventListener('click',()=>{
  parent.postMessage({backToBlog:true},'*');
 });
@@ -276,7 +283,7 @@ document.addEventListener('click',event=>{
  if(link){event.preventDefault();parent.postMessage({experiment:Number(link.dataset.optics)},'*')}
  else {
    const anchor=event.target.closest('a[href^="#"]');
-   if(anchor){event.preventDefault();location.hash=anchor.getAttribute('href').slice(1)}
+   if(anchor){event.preventDefault();document.getElementById(anchor.hash.slice(1))?.scrollIntoView()}
  }
 },true);
 </script></body>
