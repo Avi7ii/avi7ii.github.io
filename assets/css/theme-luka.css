@@ -99,11 +99,11 @@ body.theme-luka a {
 }
 
 /* The link and card glows use YYK Space's hover timing. */
-body.theme-luka :is(.top-nav a, .top-nav button, .side-nav a, .email-list a, .section-body a:not(.project-card a)) {
+body.theme-luka :is(.top-nav a, .top-nav button, .side-nav a, .email-list a, .publications .pub-content .title > span[data-lang], .section-body a:not(.project-card a)) {
   transition: all 0.3s ease-out;
 }
 
-body.theme-luka :is(.top-nav a, .top-nav button, .side-nav a, .email-list a, .section-body a:not(.project-card a)):hover {
+body.theme-luka :is(.top-nav a, .top-nav button, .side-nav a, .email-list a, .publications .pub-content .title > span[data-lang], .section-body a:not(.project-card a)):hover {
   color: var(--luka-link-hover);
   text-shadow: var(--luka-hover-glow) currentColor;
 }
