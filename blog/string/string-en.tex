@@ -1,0 +1,383 @@
+\documentclass{article}
+
+\usepackage{amsmath,amssymb}
+
+\usepackage[a4paper,margin=24mm]{geometry}
+
+\begin{document}
+
+\begin{center}
+    \Large Forced vibrations of a damped string of length $l$
+\end{center}
+
+\section*{Problem}
+
+A uniform string of length $l$ is fixed at both ends.
+Let $u(x,t)$ be its transverse displacement, $a>0$ its wave speed and $0\leq\gamma<\pi a/l$ its damping parameter.
+Expand in eigenfunctions and solve the time equations by Laplace transformation.
+
+\[
+    \left\{
+        \begin{aligned}
+            & \frac{\partial^2 u(x,t)}{\partial t^2}
+                + 2 \gamma \frac{\partial u(x,t)}{\partial t}
+                - a^2 \frac{\partial^2 u(x,t)}{\partial x^2} \\
+            & \qquad = e^{-t} \sin \frac{2\pi x}{l}, \\[4pt]
+            & \left.u(x,t)\right|_{x = 0} = \left.u(x,t)\right|_{x = l} = 0, \\[5pt]
+            &
+            \left\{
+                \begin{aligned}
+                    \left.u(x,t)\right|_{t = 0} &= \phi(x), \\[4pt]
+                    \left. \frac{\partial u(x,t)}{\partial t}\right|_{t = 0} &= \psi(x).
+                \end{aligned}
+            \right.
+        \end{aligned}
+    \right.
+\]
+
+Here $0\leq x\leq l$ and $t\geq0$.
+Assume smooth initial data compatible with the fixed ends.
+The force points in opposite directions on the two halves and vanishes at the midpoint.
+Must the midpoint remain still?
+
+\section*{1. Spatial eigenfunctions}
+
+Insert $X(x)T(t)$ into the homogeneous equation and divide by $a^2XT$.
+Each side depends on only one variable, so both equal a constant.
+
+\[
+    \frac{X''}{X} = \frac{T'' + 2 \gamma T'}{a^2T} = -\lambda.
+\]
+
+Both ends are fixed, so $u(0,t)=u(l,t)=0$.
+Substituting $u(x,t)=X(x)T(t)$ with $T(t)$ not identically zero gives the spatial eigenvalue problem
+
+\[
+    \begin{cases}
+        X''(x) + \lambda X(x) = 0, \\
+        X(0) = X(l) = 0.
+    \end{cases}
+\]
+
+The characteristic equation is $r^2+\lambda=0$.
+We consider the three possible signs of $\lambda$ to find when a nonzero solution exists.
+
+Case 1.
+For $\lambda<0$, the roots are real and distinct, $\pm\sqrt{-\lambda}$.
+The general solution is
+
+\[
+    X(x) = A e^{\sqrt{-\lambda}x} + B e^{-\sqrt{-\lambda}x}.
+\]
+
+At the left end, $X(0)=A+B=0$, so $B=-A$.
+At the right end,
+
+\[
+    \begin{aligned}
+        X(l) &= A e^{\sqrt{-\lambda}l} + B e^{-\sqrt{-\lambda}l} \\
+             &= A \left(e^{\sqrt{-\lambda}l} - e^{-\sqrt{-\lambda}l}\right) = 0.
+    \end{aligned}
+\]
+
+Since $e^{\sqrt{-\lambda}l}>1$ and $e^{-\sqrt{-\lambda}l}<1$, the difference is positive.
+Thus $A=B=0$, giving only the trivial solution.
+
+Case 2.
+For $\lambda=0$, integrating $X''(x)=0$ twice gives
+
+\[
+    X(x) = A + Bx.
+\]
+
+The condition $X(0)=0$ gives $A=0$.
+Then $X(l)=Bl=0$ gives $B=0$, again leaving only the trivial solution.
+
+Case 3.
+For $\lambda>0$, the roots are $\pm i\sqrt{\lambda}$.
+The general solution is
+
+\[
+    X(x) = A \sin \sqrt{\lambda}x + B \cos \sqrt{\lambda}x.
+\]
+
+Applying the boundary conditions in turn gives
+
+\[
+    \begin{aligned}
+        X(0) &= B = 0, \\
+        X(l) &= A \sin \sqrt{\lambda}l = 0.
+    \end{aligned}
+\]
+
+A nonzero solution requires $A\ne 0$, so $\sin\sqrt{\lambda}l=0$.
+Since $\sqrt{\lambda}l>0$, we have
+
+\[
+    \sqrt{\lambda}l = n\pi, \qquad n = 1,2,\ldots
+\]
+
+Absorbing the amplitude $A$ into $T_n(t)$ lets us choose $A=1$.
+The eigenvalues and corresponding eigenfunctions are
+
+\[
+    \lambda_n = \left(\frac{n\pi}{l}\right)^2,
+    \qquad
+    X_n(x) = \sin \frac{n\pi x}{l},
+    \qquad n = 1,2,\ldots
+\]
+
+\section*{2. Project the data and the force}
+
+The eigenfunctions have inner products
+
+\[
+    (X_n,X_m) = \int_0^l X_n(x)X_m(x)\,dx =
+    \begin{cases}
+        \dfrac{l}{2}, & n = m, \\
+        0, & n \ne m.
+    \end{cases}
+\]
+
+Expand the displacement and both initial data in the same eigenfunctions.
+
+\[
+    \begin{aligned}
+        u(x,t) &= \sum_{n = 1}^{\infty}T_n(t)X_n(x), \\
+        \phi(x) &= \sum_{n = 1}^{\infty}\phi_n X_n(x), \\
+        \psi(x) &= \sum_{n = 1}^{\infty}\psi_n X_n(x).
+    \end{aligned}
+\]
+
+Set $t=0$ in the first series and in its time derivative.
+Taking the inner product with $X_n(x)$ gives
+
+% Orthogonality leaves only the nth term in each inner product.
+
+\[
+    \begin{aligned}
+        T_n(0) &= \phi_n = \frac{(X_n, \phi)}{(X_n,X_n)} \\
+        &= \frac{2}{l} \int_0^l \phi(x) \sin \frac{n\pi x}{l}\,dx, \\
+        T_n'(0) &= \psi_n = \frac{(X_n, \psi)}{(X_n,X_n)} \\
+        &= \frac{2}{l} \int_0^l \psi(x) \sin \frac{n\pi x}{l}\,dx.
+    \end{aligned}
+\]
+
+Write out the first few terms of the force expansion:
+
+\[
+    \begin{aligned}
+        f(x,t) &= \sum_{n = 1}^{\infty} f_n(t)X_n(x) \\
+        &= f_1(t)X_1(x) + f_2(t)X_2(x) + \cdots.
+    \end{aligned}
+\]
+
+The given force is a single eigenfunction multiplied by a function of time:
+
+\[
+    f(x,t) = e^{-t} \sin \frac{2\pi x}{l} = e^{-t}X_2(x).
+\]
+
+Comparing coefficients of $X_n(x)$ gives
+
+% Only the second eigenfunction occurs in the force.
+
+\[
+    f_n(t) =
+    \begin{cases}
+        e^{-t}, & (n = 2), \\
+        0, & (n \ne 2).
+    \end{cases}
+\]
+
+Substitute both series into the wave equation and use $X_n''(x)=-\lambda_n X_n(x)$.
+
+\[
+    \begin{aligned}
+        & \sum_{n = 1}^{\infty}
+            \left[T_n''(t) + 2 \gamma T_n'(t) + a^2\lambda_n T_n(t)\right]X_n(x) \\
+        & \qquad = \sum_{n = 1}^{\infty}f_n(t)X_n(x).
+    \end{aligned}
+\]
+
+Let $\omega_{0n}=a\sqrt{\lambda_n}=n\pi a/l$ be the natural angular frequency of the $n$th standing wave.
+Equating coefficients gives the initial value problem
+
+\[
+    \left\{
+        \begin{aligned}
+            T_n''(t) + 2 \gamma T_n'(t) + \omega_{0n}^2 T_n(t) &= f_n(t), \\
+            T_n(0) &= \phi_n, \\
+            T_n'(0) &= \psi_n.
+        \end{aligned}
+    \right.
+\]
+
+\section*{3. Laplace transformation in time}
+
+Write $\overline{T}_n(s)=\mathcal L[T_n(t)]$ and $\overline{F}_n(s)=\mathcal L[f_n(t)]$.
+Transforming the derivatives gives
+
+% Keep the initial values when transforming the derivatives.
+
+\[
+    \begin{aligned}
+        \mathcal L[T_n'(t)] &= s \overline{T}_n(s) - T_n(0) \\
+        &= s \overline{T}_n(s) - \phi_n, \\
+        \mathcal L[T_n''(t)] &= s^2 \overline{T}_n(s) - sT_n(0) - T_n'(0) \\
+        &= s^2 \overline{T}_n(s) - s\phi_n - \psi_n.
+    \end{aligned}
+\]
+
+For $n=2$, $\overline{F}_2(s)=\mathcal L[e^{-t}]=1/(s+1)$.
+All other forcing terms vanish.
+The transformed equation reads
+
+\[
+    \begin{aligned}
+        & s^2 \overline{T}_n(s) - s\phi_n - \psi_n \\
+        & \quad + 2 \gamma \left[s \overline{T}_n(s) - \phi_n\right] \\
+        & \quad + \omega_{0n}^2 \overline{T}_n(s) = \overline{F}_n(s).
+    \end{aligned}
+\]
+
+Collect the terms containing $\overline{T}_n(s)$ and move the initial data to the right:
+
+\[
+    \begin{aligned}
+        & (s^2 + 2 \gamma s + \omega_{0n}^2) \overline{T}_n(s) \\
+        & \qquad = (s + 2 \gamma)\phi_n + \psi_n + \overline{F}_n(s).
+    \end{aligned}
+\]
+
+Since $\gamma<\pi a/l=\omega_{01}\leq\omega_{0n}$, every mode is underdamped.
+Define $\omega_n=\sqrt{\omega_{0n}^2-\gamma^2}$.
+Then
+
+\[
+    \begin{aligned}
+        s^2 + 2 \gamma s + \omega_{0n}^2 &= (s + \gamma)^2 + \omega_{0n}^2 - \gamma^2 \\
+        &= (s + \gamma)^2 + \omega_n^2.
+    \end{aligned}
+\]
+
+Split $s+2\gamma$ into $(s+\gamma)+\gamma$ to match the entries of the transform table.
+
+\[
+    \begin{aligned}
+        \overline{T}_n(s) &= \phi_n \frac{s + \gamma}{(s + \gamma)^2 + \omega_n^2} \\
+        & \quad + \frac{\gamma \phi_n + \psi_n}{\omega_n}
+            \frac{\omega_n}{(s + \gamma)^2 + \omega_n^2} \\
+        & \quad + \frac{\overline{F}_n(s)}{\omega_n}
+            \frac{\omega_n}{(s + \gamma)^2 + \omega_n^2}.
+    \end{aligned}
+\]
+
+\section*{4. Inversion and convolution}
+
+The sine and cosine transforms and the shift theorem give
+
+% Shifting s by gamma introduces exponential decay in time.
+
+\[
+    \begin{aligned}
+        \mathcal L^{-1}
+            \left[ \frac{s + \gamma}{(s + \gamma)^2 + \omega_n^2}\right]
+            &= e^{-\gamma t} \cos \omega_n t, \\
+        \mathcal L^{-1}
+            \left[
+            \frac{\omega_n}{(s + \gamma)^2 + \omega_n^2}\right]
+            &= e^{-\gamma t} \sin \omega_n t.
+    \end{aligned}
+\]
+
+Apply the convolution theorem to the product of transforms in the last term.
+Together the three terms give
+
+% The first two terms carry the initial data. The last is a convolution.
+
+\[
+    \begin{aligned}
+        T_n(t) &= \phi_n e^{-\gamma t} \cos \omega_n t \\
+        & \quad + \frac{\gamma \phi_n + \psi_n}{\omega_n} e^{-\gamma t} \sin \omega_n t \\
+        &
+            \quad + \frac{1}{\omega_n}
+            \int_0^t f_n(\tau)e^{-\gamma(t - \tau)} \sin \omega_n(t - \tau)\,d\tau.
+    \end{aligned}
+\]
+
+For $n\ne 2$, the integral vanishes.
+For $n=2$, substitute $f_2(\tau)=e^{-\tau}$ and set $z=t-\tau$.
+The differential is $d\tau=-dz$ and the limits change from $0,t$ to $t,0$.
+The forced part of the second mode becomes
+
+\[
+    \begin{aligned}
+        & \frac{1}{\omega_2}
+            \int_0^t e^{-\tau} e^{-\gamma(t - \tau)} \sin \omega_2(t - \tau)\,d\tau \\
+        & \qquad = \frac{e^{-t}}{\omega_2}
+            \int_0^t e^{(1 - \gamma)z} \sin \omega_2 z\,dz.
+    \end{aligned}
+\]
+
+Integrate by parts twice or use the standard integral
+
+\[
+    \begin{aligned}
+        & \int e^{(1 - \gamma)z} \sin \omega_2 z\,dz \\
+        &= \frac{e^{(1 - \gamma)z}}{(1 - \gamma)^2 + \omega_2^2}
+            \left[(1 - \gamma) \sin \omega_2 z
+            - \omega_2 \cos \omega_2 z\right] + C.
+    \end{aligned}
+\]
+
+Evaluate at $t$ and $0$.
+At the lower endpoint the sine vanishes and the cosine contributes $-\omega_2$ inside the brackets.
+Subtracting that endpoint gives the positive exponential term.
+
+\[
+    \begin{aligned}
+        & \frac{e^{-t}}{\omega_2}
+            \int_0^t e^{(1 - \gamma)z} \sin \omega_2 z\,dz \\
+        &= \frac{1}{(1 - \gamma)^2 + \omega_2^2}
+            \left[e^{-t} - e^{-\gamma t} \cos \omega_2 t\right. \\
+        & \qquad \left. + \frac{1 - \gamma}{\omega_2} e^{-\gamma t} \sin \omega_2 t\right].
+    \end{aligned}
+\]
+
+\section*{5. Assemble and check the solution}
+
+Substitute $T_n(t)$ into $u(x,t)=\sum_{n=1}^{\infty}T_n(t)X_n(x)$ and separate the forcing contribution, which occurs only for $n=2$.
+
+% Add the forced response of the second mode to the free vibration.
+
+\[
+    \begin{aligned}
+        u(x,t) &= e^{-\gamma t} \sum_{n = 1}^{\infty}
+            \left[\phi_n \cos \omega_n t\right. \\
+        & \qquad \left. + \frac{\gamma \phi_n + \psi_n}{\omega_n} \sin \omega_n t\right]
+            \sin \frac{n\pi x}{l} \\
+        & \quad + \frac{\sin(2\pi x/l)}{(1 - \gamma)^2 + \omega_2^2}
+            \left[e^{-t} - e^{-\gamma t} \cos \omega_2 t\right. \\
+        & \qquad \left. + \frac{1 - \gamma}{\omega_2} e^{-\gamma t} \sin \omega_2 t\right].
+    \end{aligned}
+\]
+
+Every term vanishes at the ends.
+At $t=0$ the second bracket has value $1-1=0$ and derivative $-1+\gamma+(1-\gamma)=0$.
+The free modes start at $\phi_n$ with derivative $-\gamma\phi_n+\gamma\phi_n+\psi_n=\psi_n$, recovering the prescribed initial data.
+
+All damped sine and cosine terms satisfy the homogeneous equation.
+Substitution of the remaining exponential gives the coefficient
+
+\[
+    \frac{1 - 2 \gamma + \omega_{02}^2}{(1 - \gamma)^2 + \omega_2^2}
+        = \frac{1 - 2 \gamma + \omega_{02}^2}{1 - 2 \gamma + \omega_{02}^2} = 1.
+\]
+
+The right-hand side is therefore $e^{-t}\sin(2\pi x/l)$.
+
+At $x=l/2$ the forced response and every even mode vanish.
+The midpoint stays still for a string initially at rest in equilibrium, but an initial first-mode displacement can set it moving.
+
+\end{document}

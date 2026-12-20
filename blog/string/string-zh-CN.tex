@@ -1,0 +1,376 @@
+\documentclass[UTF8,fontset=fandol]{ctexart}
+
+\usepackage{amsmath,amssymb}
+
+\usepackage[a4paper,margin=24mm]{geometry}
+
+\begin{document}
+
+\begin{center}
+    \Large 长度为 $l$ 的阻尼弦的受迫振动问题
+\end{center}
+
+\section*{题目}
+
+一根长为 $l$ 的均匀弦两端固定。
+记横位移为 $u(x,t)$，波速为 $a>0$，阻尼系数满足 $0\leq\gamma<\pi a/l$。
+用本征函数法求解下列定解问题，时间方程用拉普拉斯变换求解。
+
+\[
+    \left\{
+        \begin{aligned}
+            & \frac{\partial^2 u(x,t)}{\partial t^2}
+                + 2 \gamma \frac{\partial u(x,t)}{\partial t}
+                - a^2 \frac{\partial^2 u(x,t)}{\partial x^2} \\
+            & \qquad = e^{-t} \sin \frac{2\pi x}{l}, \\[4pt]
+            & \left.u(x,t)\right|_{x = 0} = \left.u(x,t)\right|_{x = l} = 0, \\[5pt]
+            &
+            \left\{
+                \begin{aligned}
+                    \left.u(x,t)\right|_{t = 0} &= \phi(x), \\[4pt]
+                    \left. \frac{\partial u(x,t)}{\partial t}\right|_{t = 0} &= \psi(x).
+                \end{aligned}
+            \right.
+        \end{aligned}
+    \right.
+\]
+
+这里 $0\leq x\leq l$，$t\geq0$。
+设初值足够光滑并与固定端相容。
+外力在弦的两半段上方向相反，在中点始终为零。
+这就带来一个问题：弦的中点会一直静止吗？
+
+\section*{一、求空间本征函数}
+
+先把齐次方程的解写成 $X(x)T(t)$，代入并除以 $a^2XT$。
+等式两端各只含一个变量，因而等于同一常数。
+
+\[
+    \frac{X''}{X} = \frac{T'' + 2 \gamma T'}{a^2T} = -\lambda.
+\]
+
+弦的两端固定，故 $u(0,t)=u(l,t)=0$。
+代入 $u(x,t)=X(x)T(t)$，由 $T(t)$ 不恒为零，得到位置函数的本征值问题
+
+\[
+    \begin{cases}
+        X''(x) + \lambda X(x) = 0, \\
+        X(0) = X(l) = 0.
+    \end{cases}
+\]
+
+特征方程为 $r^2+\lambda=0$。
+下面分三种情况讨论，找出能使 $X(x)$ 有非零解的 $\lambda$。
+
+（1）当 $\lambda<0$ 时，特征方程有两个不同的实根 $\pm\sqrt{-\lambda}$，通解为
+
+\[
+    X(x) = A e^{\sqrt{-\lambda}x} + B e^{-\sqrt{-\lambda}x}.
+\]
+
+由 $X(0)=A+B=0$ 得 $B=-A$。
+代入另一端的边界条件，得
+
+\[
+    \begin{aligned}
+        X(l) &= A e^{\sqrt{-\lambda}l} + B e^{-\sqrt{-\lambda}l} \\
+             &= A \left(e^{\sqrt{-\lambda}l} - e^{-\sqrt{-\lambda}l}\right) = 0.
+    \end{aligned}
+\]
+
+由于 $e^{\sqrt{-\lambda}l}>1$，而 $e^{-\sqrt{-\lambda}l}<1$，括号内的差大于零，故 $A=B=0$，只有零解。
+
+（2）当 $\lambda=0$ 时，方程为 $X''(x)=0$，积分两次得
+
+\[
+    X(x) = A + Bx.
+\]
+
+由 $X(0)=0$ 得 $A=0$，再由 $X(l)=Bl=0$ 得 $B=0$，仍只有零解。
+
+（3）当 $\lambda>0$ 时，特征方程有一对共轭虚根 $\pm i\sqrt{\lambda}$，通解为
+
+\[
+    X(x) = A \sin \sqrt{\lambda}x + B \cos \sqrt{\lambda}x.
+\]
+
+依次代入两个端点的边界条件，得
+
+\[
+    \begin{aligned}
+        X(0) &= B = 0, \\
+        X(l) &= A \sin \sqrt{\lambda}l = 0.
+    \end{aligned}
+\]
+
+要有非零解，必须有 $A\ne 0$，故 $\sin\sqrt{\lambda}l=0$。
+又因 $\sqrt{\lambda}l>0$，所以
+
+\[
+    \sqrt{\lambda}l = n\pi, \qquad n = 1,2,\ldots
+\]
+
+将常数 $A$ 并入时间函数 $T_n(t)$，取 $A=1$，得到本征值和相应的本征函数
+
+\[
+    \lambda_n = \left(\frac{n\pi}{l}\right)^2,
+    \qquad
+    X_n(x) = \sin \frac{n\pi x}{l},
+    \qquad n = 1,2,\ldots
+\]
+
+\section*{二、展开初值和外力}
+
+本征函数的内积为
+
+\[
+    (X_n,X_m) = \int_0^l X_n(x)X_m(x)\,dx =
+    \begin{cases}
+        \dfrac{l}{2}, & n = m, \\
+        0, & n \ne m.
+    \end{cases}
+\]
+
+把弦的位移、初始位移和初始速度按同一组本征函数展开。
+
+\[
+    \begin{aligned}
+        u(x,t) &= \sum_{n = 1}^{\infty}T_n(t)X_n(x), \\
+        \phi(x) &= \sum_{n = 1}^{\infty}\phi_n X_n(x), \\
+        \psi(x) &= \sum_{n = 1}^{\infty}\psi_n X_n(x).
+    \end{aligned}
+\]
+
+在第一式中令 $t=0$，再对第一式求时间导数并令 $t=0$。
+分别与 $X_n(x)$ 求内积，由正交性得到
+
+% 与第 n 个本征函数求内积，其他项由正交性消去。
+
+\[
+    \begin{aligned}
+        T_n(0) &= \phi_n = \frac{(X_n, \phi)}{(X_n,X_n)} \\
+        &= \frac{2}{l} \int_0^l \phi(x) \sin \frac{n\pi x}{l}\,dx, \\
+        T_n'(0) &= \psi_n = \frac{(X_n, \psi)}{(X_n,X_n)} \\
+        &= \frac{2}{l} \int_0^l \psi(x) \sin \frac{n\pi x}{l}\,dx.
+    \end{aligned}
+\]
+
+同样，把外力展开，并把前几项写出来：
+
+\[
+    \begin{aligned}
+        f(x,t) &= \sum_{n = 1}^{\infty} f_n(t)X_n(x) \\
+        &= f_1(t)X_1(x) + f_2(t)X_2(x) + \cdots.
+    \end{aligned}
+\]
+
+题中给定的外力已经是一个本征函数乘以时间的函数：
+
+\[
+    f(x,t) = e^{-t} \sin \frac{2\pi x}{l} = e^{-t}X_2(x).
+\]
+
+比较 $X_n(x)$ 的系数可知
+
+% 外力只含第二个本征函数，分两种情况写出系数。
+
+\[
+    f_n(t) =
+    \begin{cases}
+        e^{-t}, & (n = 2), \\
+        0, & (n \ne 2).
+    \end{cases}
+\]
+
+将位移和外力的展开式代入弦振动方程。
+利用 $X_n''(x)=-\lambda_n X_n(x)$，有
+
+\[
+    \begin{aligned}
+        & \sum_{n = 1}^{\infty}
+            \left[T_n''(t) + 2 \gamma T_n'(t) + a^2\lambda_n T_n(t)\right]X_n(x) \\
+        & \qquad = \sum_{n = 1}^{\infty}f_n(t)X_n(x).
+    \end{aligned}
+\]
+
+记第 $n$ 个驻波的固有角频率为 $\omega_{0n}=a\sqrt{\lambda_n}=n\pi a/l$。
+再比较两端的系数，得到时间方程及初始条件：
+
+\[
+    \left\{
+        \begin{aligned}
+            T_n''(t) + 2 \gamma T_n'(t) + \omega_{0n}^2 T_n(t) &= f_n(t), \\
+            T_n(0) &= \phi_n, \\
+            T_n'(0) &= \psi_n.
+        \end{aligned}
+    \right.
+\]
+
+\section*{三、对时间作拉普拉斯变换}
+
+记 $\overline{T}_n(s)=\mathcal L[T_n(t)]$，$\overline{F}_n(s)=\mathcal L[f_n(t)]$。
+由导数的变换公式，
+
+% 对时间求导后再变换，注意保留 t = 0 时的初值。
+
+\[
+    \begin{aligned}
+        \mathcal L[T_n'(t)] &= s \overline{T}_n(s) - T_n(0) \\
+        &= s \overline{T}_n(s) - \phi_n, \\
+        \mathcal L[T_n''(t)] &= s^2 \overline{T}_n(s) - sT_n(0) - T_n'(0) \\
+        &= s^2 \overline{T}_n(s) - s\phi_n - \psi_n.
+    \end{aligned}
+\]
+
+这里 $n=2$ 时，$\overline{F}_2(s)=\mathcal L[e^{-t}]=1/(s+1)$；
+其余各项的变换都为零。
+代入时间方程，先把初值项保留下来：
+
+\[
+    \begin{aligned}
+        & s^2 \overline{T}_n(s) - s\phi_n - \psi_n \\
+        & \quad + 2 \gamma \left[s \overline{T}_n(s) - \phi_n\right] \\
+        & \quad + \omega_{0n}^2 \overline{T}_n(s) = \overline{F}_n(s).
+    \end{aligned}
+\]
+
+把含 $\overline{T}_n(s)$ 的项合并，初值项移到右端：
+
+\[
+    \begin{aligned}
+        & (s^2 + 2 \gamma s + \omega_{0n}^2) \overline{T}_n(s) \\
+        & \qquad = (s + 2 \gamma)\phi_n + \psi_n + \overline{F}_n(s).
+    \end{aligned}
+\]
+
+由 $\gamma<\pi a/l=\omega_{01}\leq\omega_{0n}$ 可知，每个驻波都处于欠阻尼状态。
+令 $\omega_n=\sqrt{\omega_{0n}^2-\gamma^2}$，则
+
+\[
+    \begin{aligned}
+        s^2 + 2 \gamma s + \omega_{0n}^2 &= (s + \gamma)^2 + \omega_{0n}^2 - \gamma^2 \\
+        &= (s + \gamma)^2 + \omega_n^2.
+    \end{aligned}
+\]
+
+为查表方便，将分子中的 $s+2\gamma$ 写成 $(s+\gamma)+\gamma$，得到
+
+\[
+    \begin{aligned}
+        \overline{T}_n(s) &= \phi_n \frac{s + \gamma}{(s + \gamma)^2 + \omega_n^2} \\
+        & \quad + \frac{\gamma \phi_n + \psi_n}{\omega_n}
+            \frac{\omega_n}{(s + \gamma)^2 + \omega_n^2} \\
+        & \quad + \frac{\overline{F}_n(s)}{\omega_n}
+            \frac{\omega_n}{(s + \gamma)^2 + \omega_n^2}.
+    \end{aligned}
+\]
+
+\section*{四、查表反演与卷积}
+
+由正弦、余弦函数的变换表及位移性质，
+
+% 利用平移定理，把 s 换成 s + γ，对应在时域乘上指数衰减因子。
+
+\[
+    \begin{aligned}
+        \mathcal L^{-1}
+            \left[ \frac{s + \gamma}{(s + \gamma)^2 + \omega_n^2}\right]
+            &= e^{-\gamma t} \cos \omega_n t, \\
+        \mathcal L^{-1}
+            \left[
+            \frac{\omega_n}{(s + \gamma)^2 + \omega_n^2}\right]
+            &= e^{-\gamma t} \sin \omega_n t.
+    \end{aligned}
+\]
+
+最后一项含有两个像函数的乘积，利用卷积定理反演。
+把三项合在一起，得到
+
+% 前两项由初值决定，第三项由外力与正弦响应的卷积给出。
+
+\[
+    \begin{aligned}
+        T_n(t) &= \phi_n e^{-\gamma t} \cos \omega_n t \\
+        & \quad + \frac{\gamma \phi_n + \psi_n}{\omega_n} e^{-\gamma t} \sin \omega_n t \\
+        &
+            \quad + \frac{1}{\omega_n}
+            \int_0^t f_n(\tau)e^{-\gamma(t - \tau)} \sin \omega_n(t - \tau)\,d\tau.
+    \end{aligned}
+\]
+
+当 $n\ne 2$ 时，$f_n(\tau)=0$，积分为零。
+当 $n=2$ 时，$f_2(\tau)=e^{-\tau}$。
+在积分中令 $z=t-\tau$，则 $d\tau=-dz$，上下限由 $0,t$ 变为 $t,0$。
+于是第二个驻波的受迫振动部分为
+
+\[
+    \begin{aligned}
+        & \frac{1}{\omega_2}
+            \int_0^t e^{-\tau} e^{-\gamma(t - \tau)} \sin \omega_2(t - \tau)\,d\tau \\
+        & \qquad = \frac{e^{-t}}{\omega_2}
+            \int_0^t e^{(1 - \gamma)z} \sin \omega_2 z\,dz.
+    \end{aligned}
+\]
+
+对右边的积分连续分部积分两次，或直接查积分表，可得
+
+\[
+    \begin{aligned}
+        & \int e^{(1 - \gamma)z} \sin \omega_2 z\,dz \\
+        &= \frac{e^{(1 - \gamma)z}}{(1 - \gamma)^2 + \omega_2^2}
+            \left[(1 - \gamma) \sin \omega_2 z
+            - \omega_2 \cos \omega_2 z\right] + C.
+    \end{aligned}
+\]
+
+代入上限 $t$ 和下限 $0$。
+下限处正弦项为零，余弦项给出 $-\omega_2$，所以减去下限时会出现一个正的指数项。
+
+\[
+    \begin{aligned}
+        & \frac{e^{-t}}{\omega_2}
+            \int_0^t e^{(1 - \gamma)z} \sin \omega_2 z\,dz \\
+        &= \frac{1}{(1 - \gamma)^2 + \omega_2^2}
+            \left[e^{-t} - e^{-\gamma t} \cos \omega_2 t\right. \\
+        & \qquad \left. + \frac{1 - \gamma}{\omega_2} e^{-\gamma t} \sin \omega_2 t\right].
+    \end{aligned}
+\]
+
+\section*{五、合成解并检验}
+
+将 $T_n(t)$ 代回 $u(x,t)=\sum_{n=1}^{\infty}T_n(t)X_n(x)$，把仅在 $n=2$ 时出现的受迫振动部分单独写出，得到
+
+% 将初值引起的自由振动与第二个驻波的受迫振动相加。
+
+\[
+    \begin{aligned}
+        u(x,t) &= e^{-\gamma t} \sum_{n = 1}^{\infty}
+            \left[\phi_n \cos \omega_n t\right. \\
+        & \qquad \left. + \frac{\gamma \phi_n + \psi_n}{\omega_n} \sin \omega_n t\right]
+            \sin \frac{n\pi x}{l} \\
+        & \quad + \frac{\sin(2\pi x/l)}{(1 - \gamma)^2 + \omega_2^2}
+            \left[e^{-t} - e^{-\gamma t} \cos \omega_2 t\right. \\
+        & \qquad \left. + \frac{1 - \gamma}{\omega_2} e^{-\gamma t} \sin \omega_2 t\right].
+    \end{aligned}
+\]
+
+各项在两端都为零。
+第二项方括号内的函数在 $t=0$ 时取值为 $1-1=0$，导数为 $-1+\gamma+(1-\gamma)=0$。
+级数中各时间系数在初始时刻的值为 $\phi_n$，导数为 $-\gamma\phi_n+\gamma\phi_n+\psi_n=\psi_n$，因此还原出初始位移和速度。
+
+把解代回原方程，含正弦、余弦时间因子的各项满足齐次方程。
+剩下的 $e^{-t}$ 项给出的系数为
+
+\[
+    \frac{1 - 2 \gamma + \omega_{02}^2}{(1 - \gamma)^2 + \omega_2^2}
+        = \frac{1 - 2 \gamma + \omega_{02}^2}{1 - 2 \gamma + \omega_{02}^2} = 1.
+\]
+
+因此右端恰为 $e^{-t}\sin(2\pi x/l)$。
+
+回到中点 $x=l/2$。
+此处受迫项为零，偶数模态也全部消失。
+若弦从静止的平衡位置出发，中点始终不动；
+若初值含有第一模态，中点就可以振动。
+
+\end{document}

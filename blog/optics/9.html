@@ -36,7 +36,33 @@ document.addEventListener('DOMContentLoaded',()=>{
  const note=document.getElementById('lab-load');
  if(!note.querySelector('button'))note.hidden=true;
 });
-</script></head>
+</script><!-- selection:start --><style>
+a, a *, img, [role="link"]{-webkit-user-drag:none}
+a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
+</style><script>(() => {
+  const targets = 'a, img, [role="link"]';
+  let press;
+  document.addEventListener('dragstart', event => {
+    if (event.target.closest(targets) || !window.getSelection()?.isCollapsed)
+      event.preventDefault();
+  }, true);
+  document.addEventListener('pointerdown', event => {
+    press = event.button === 0 ? [event.clientX, event.clientY] : null;
+  }, true);
+  document.addEventListener('pointercancel', () => { press = null; }, true);
+  document.addEventListener('click', event => {
+    const start = press;
+    press = null;
+    if (!start || !event.detail || !event.target.closest(targets)) return;
+    if (Math.hypot(event.clientX-start[0],event.clientY-start[1]) > 4) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+})();
+</script><style>
+    #optics-post h1, #optics-post h2 { font-family:var(--body-font); }
+    </style><!-- selection:end --></head>
 <body>
 <main id="optics-post">
 <div class="layout">
