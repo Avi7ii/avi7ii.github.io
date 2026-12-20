@@ -62,12 +62,19 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
     }
   }, true);
 })();
-</script><style>
+</script><style>@font-face {
+  font-family: BlogTitle;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/blog-title-7c3eab8840.woff2") format("woff2");
+  unicode-range: U+3400-9FFF;
+}
     :root[data-theme="light"] { color-scheme:only light; }
     :root[data-theme="dark"] { color-scheme:only dark; }
     #optics-post :is(.stage,.book .art,#big) { color-scheme:only light; }
     #optics-post #viewer #enlarge { display:none; }
     #optics-post h1, #optics-post h2 { font-family:var(--body-font); }
+    :root[lang="zh-CN"] #optics-post h1 { font-family:BlogTitle,var(--body-font); font-weight:700; }
     </style><!-- selection:end --></head>
 <body>
 <main id="optics-post">

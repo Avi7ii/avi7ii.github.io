@@ -1654,6 +1654,22 @@ body.page-blog .post-nav-title {
 :root body.page-blog :is(.post-item-title, .post-item-desc, .post-title, .prose) {
   font-family: "Times New Roman", "Songti SC", SimSun, "Noto Serif CJK SC", serif;
 }
+
+@font-face {
+  font-family: BlogTitle;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../assets/fonts/blog-title-7c3eab8840.woff2") format("woff2");
+  unicode-range: U+3400-9FFF;
+}
+:root[lang="zh-CN"] body.page-blog .blog-title {
+  font-family: BlogTitle, var(--luka-font-serif);
+  font-weight: 700;
+}
+:root[lang="zh-CN"] body.page-blog :is(.post-item-title, .post-title, #optics-intro h1) {
+  font-family: BlogTitle, "Times New Roman", "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+  font-weight: 700;
+}
 </style>
   <style>:root[lang="en"] [data-lang="zh-CN"],
 :root[lang="zh-CN"] [data-lang="en"] {
