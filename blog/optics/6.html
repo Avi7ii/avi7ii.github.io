@@ -850,8 +850,28 @@ c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v0 v585 h43z"/></svg></span></span></
   function activate() {
     if (started) return;
     started = true;
-    // Paint the visible article before requesting even the first lab resource.
-    requestAnimationFrame(() => requestAnimationFrame(loadSimulation));
+    // The entire article is visible to layout. Wait for actual presentation
+    // where available: a frame callback can still precede the first paint.
+    if (!window.PerformanceObserver?.supportedEntryTypes?.includes('paint')) {
+      requestAnimationFrame(() => requestAnimationFrame(loadSimulation));
+      return;
+    }
+    let fallback, launched = false;
+    const observer = new PerformanceObserver(entries => {
+      if (entries.getEntriesByName('first-contentful-paint').length) start();
+    });
+    function start() {
+      if (launched) return;
+      launched = true;
+      observer.disconnect();
+      clearTimeout(fallback);
+      loadSimulation();
+    }
+    // Some engines expose paint timing only for the top-level document.
+    observer.observe({type:'paint', buffered:true});
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!launched) fallback = setTimeout(start, 350);
+    }));
   }
 
   retry.onclick = loadSimulation;
