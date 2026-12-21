@@ -2057,7 +2057,7 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
     frame.id = 'optics-frame';
     frame.allowFullscreen = true;
     frame.setAttribute('aria-hidden', 'true');
-    frame.src = 'optics/' + (index + 1) + '.html?v=2&' + root.dataset.theme + '&' + root.lang;
+    frame.src = 'optics/' + (index + 1) + '.html?v=3&' + root.dataset.theme + '&' + root.lang;
     frame.addEventListener('load', syncTheme);
     reader.append(frame);
     syncTheme();

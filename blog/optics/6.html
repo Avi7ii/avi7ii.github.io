@@ -76,7 +76,47 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
     #optics-post #viewer #enlarge { display:none; }
     #optics-post h1, #optics-post h2 { font-family:var(--body-font); }
     :root[lang="zh-CN"] #optics-post h1 { font-family:BlogTitle,var(--body-font); font-weight:700; }
-    </style><!-- selection:end --></head>
+    </style><style id="blog-rail">/* Shared by article contents and the experiment directory inside the iframe. */
+:is(.reader, #optics-post) .rail li > :is(a, span) {
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.rail li b {
+  flex: none;
+  white-space: nowrap;
+  font-weight: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 991px) {
+  /* Leave room for both digits without squeezing long English labels. */
+  :root[lang="en"] :is(.reader, #optics-post) .rail { width: 200px; }
+  :root[lang="en"] .rail li span { text-wrap: balance; }
+  :is(.reader, #optics-post) .rail {
+    --thumb: color-mix(in srgb, var(--luka-heading) 19%, transparent);
+    padding-right: 20px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--thumb) transparent;
+  }
+  @supports selector(::-webkit-scrollbar) {
+    :is(.reader, #optics-post) .rail {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+    .rail::-webkit-scrollbar { width: 7px; }
+    .rail::-webkit-scrollbar-track { background: transparent; }
+    .rail::-webkit-scrollbar-thumb {
+      background: var(--thumb);
+      background-clip: padding-box;
+      border: 2px solid transparent;
+      border-radius: 8px;
+    }
+    .rail::-webkit-scrollbar-thumb:hover {
+      background-color: color-mix(in srgb, var(--luka-heading) 36%, transparent);
+    }
+  }
+}
+</style><!-- selection:end --></head>
 <body>
 <main id="optics-post">
 <div class="layout">
