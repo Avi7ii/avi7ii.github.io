@@ -7,39 +7,518 @@
 <title>菲涅耳方孔衍射</title>
 <meta name="description" content="菲涅耳方孔衍射的光路、光强分布和交互演示。">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style-ddf3427f2d.css">
-<link rel="stylesheet" href="style-f4b7d33062.css">
-<link rel="stylesheet" href="style-30e279c47d.css">
-<link rel="preload" as="script" href="data-a97110fc8d.js">
-<link rel="preload" as="script" href="simulation-9c88079e7a.js">
 <script>
-document.documentElement.dataset.theme=(location.search.includes('dark')?'dark':'light');
-function language(lang){
- document.documentElement.lang=lang;
- document.querySelectorAll('.book-actions button').forEach(b=>{
-   const zoom=b.hasAttribute('data-open');
-   b.title=lang==='en'?(zoom?'Zoom in':'Download SVG'):(zoom?'放大':'下载 SVG');
-   b.setAttribute('aria-label',b.title);
- });
+if (!document.documentElement.dataset.theme) {
+  document.documentElement.dataset.theme=location.search.includes('dark')?'dark':'light';
+  document.documentElement.lang=location.search.includes('zh-CN')?'zh-CN':'en';
 }
-document.documentElement.lang=(location.search.includes('zh-CN')?'zh-CN':'en');
-document.addEventListener('DOMContentLoaded',()=>language(document.documentElement.lang));
-window.addEventListener('message',e=>{
- if(e.source===parent && ['zh-CN','en'].includes(e.data?.lang))language(e.data.lang);
- if(e.source===parent && ['light','dark'].includes(e.data?.theme))
-   document.documentElement.dataset.theme=e.data.theme;
-});
-</script><script>
-function labError(){
- const note=document.getElementById('lab-load');
- note.hidden=false;
- note.innerHTML='<button onclick="location.reload()">'+(document.documentElement.lang==='en'?'Simulation unavailable. Retry':'实验加载失败，点击重试')+'</button>';
+</script><style>/* KaTeX 0.19.1
+The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+@font-face{font-display:swap;font-family:KaTeX_AMS;font-style:normal;font-weight:400;src:url("../math/fonts/KaTeX_AMS-Regular.woff2") format("woff2")}@font-face{font-display:swap;font-family:KaTeX_Caligraphic;font-style:normal;font-weight:700;src:url("../math/fonts/KaTeX_Caligraphic-Bold.woff2") format("woff2")}@font-face{font-display:swap;font-family:KaTeX_Caligraphic;font-style:normal;font-weight:400;src:url("../math/fonts/KaTeX_Caligraphic-Regular.woff2") format("woff2")}@font-face{font-display:swap;font-family:KaTeX_Fraktur;font-style:normal;font-weight:700;src:url("../math/fonts/KaTeX_Fraktur-Bold.woff2") format("woff2")}@font-face{font-display:swap;font-family:KaTeX_Fraktur;font-style:normal;font-weight:400;src:url("../math/fonts/KaTeX_Fraktur-Regular.woff2") format("woff2")}@font-face{font-display:swap;font-family:KaTeX_Main;font-style:normal;font-weight:700;src:url("../math/fonts/KaTeX_Main-Bold.woff2") format("woff2")}@font-face{font-display:swap;font-family:KaTeX_Main;font-style:italic;font-weight:700;src:url("../math/fonts/KaTeX_Main-BoldItalic.woff2") format("woff2")}@font-face{font-display:swap;font-family:KaTeX_Main;font-style:italic;font-weight:400;src:url("../math/fonts/KaTeX_Main-Italic.woff2") format("woff2")}@font-face{font-display:swap;font-family:KaTeX_Main;font-style:normal;font-weight:400;src:url("../math/fonts/KaTeX_Main-Regular.woff2") format("woff2")}@font-face{font-display:swap;font-family:KaTeX_Math;font-style:italic;font-weight:700;src:url("../math/fonts/KaTeX_Math-BoldItalic.woff2") format("woff2")}@font-face{font-display:swap;font-family:KaTeX_Math;font-style:italic;font-weight:400;src:url("../math/fonts/KaTeX_Math-Italic.woff2") format("woff2")}@font-face{font-display:swap;font-family:"KaTeX_SansSerif";font-style:normal;font-weight:700;src:url("../math/fonts/KaTeX_SansSerif-Bold.woff2") format("woff2")}@font-face{font-display:swap;font-family:"KaTeX_SansSerif";font-style:italic;font-weight:400;src:url("../math/fonts/KaTeX_SansSerif-Italic.woff2") format("woff2")}@font-face{font-display:swap;font-family:"KaTeX_SansSerif";font-style:normal;font-weight:400;src:url("../math/fonts/KaTeX_SansSerif-Regular.woff2") format("woff2")}@font-face{font-display:swap;font-family:KaTeX_Script;font-style:normal;font-weight:400;src:url("../math/fonts/KaTeX_Script-Regular.woff2") format("woff2")}@font-face{font-display:swap;font-family:KaTeX_Size1;font-style:normal;font-weight:400;src:url("../math/fonts/KaTeX_Size1-Regular.woff2") format("woff2")}@font-face{font-display:swap;font-family:KaTeX_Size2;font-style:normal;font-weight:400;src:url("../math/fonts/KaTeX_Size2-Regular.woff2") format("woff2")}@font-face{font-display:swap;font-family:KaTeX_Size3;font-style:normal;font-weight:400;src:url("../math/fonts/KaTeX_Size3-Regular.woff2") format("woff2")}@font-face{font-display:swap;font-family:KaTeX_Size4;font-style:normal;font-weight:400;src:url("../math/fonts/KaTeX_Size4-Regular.woff2") format("woff2")}@font-face{font-display:swap;font-family:KaTeX_Typewriter;font-style:normal;font-weight:400;src:url("../math/fonts/KaTeX_Typewriter-Regular.woff2") format("woff2")}.katex{font:normal 1.21em KaTeX_Main,math,Times New Roman,serif;line-height:1.2;position:relative;text-indent:0;text-rendering:auto}.katex *{-ms-high-contrast-adjust:none!important;border-color:currentColor}.katex .katex-version:after{content:"0.19.1"}.katex .katex-mathml{border:0;-webkit-clip-path:inset(50%);clip-path:inset(50%);height:1px;overflow:hidden;padding:0;position:absolute;width:1px}.katex .katex-html>.katex-newline{display:block}.katex .katex-base{position:relative;white-space:nowrap;width:-webkit-min-content;width:-moz-min-content;width:min-content}.katex .katex-base,.katex .katex-strut{display:inline-block}.katex .textbf{font-weight:700}.katex .textit{font-style:italic}.katex .textrm{font-family:KaTeX_Main}.katex .textsf{font-family:KaTeX_SansSerif}.katex .texttt{font-family:KaTeX_Typewriter}.katex .mathnormal{font-family:KaTeX_Math;font-style:italic}.katex .mathit{font-family:KaTeX_Main;font-style:italic}.katex .mathrm{font-style:normal}.katex .mathbf{font-family:KaTeX_Main;font-weight:700}.katex .boldsymbol{font-family:KaTeX_Math;font-style:italic;font-weight:700}.katex .amsrm,.katex .mathbb,.katex .textbb{font-family:KaTeX_AMS}.katex .mathcal{font-family:KaTeX_Caligraphic}.katex .mathfrak,.katex .textfrak{font-family:KaTeX_Fraktur}.katex .mathboldfrak,.katex .textboldfrak{font-family:KaTeX_Fraktur;font-weight:700}.katex .mathtt{font-family:KaTeX_Typewriter}.katex .mathscr,.katex .textscr{font-family:KaTeX_Script}.katex .mathsf,.katex .textsf{font-family:KaTeX_SansSerif}.katex .mathboldsf,.katex .textboldsf{font-family:KaTeX_SansSerif;font-weight:700}.katex .mathitsf,.katex .mathsfit,.katex .textitsf{font-family:KaTeX_SansSerif;font-style:italic}.katex .mainrm{font-family:KaTeX_Main;font-style:normal}.katex .vlist-t{border-collapse:collapse;display:inline-table;table-layout:fixed}.katex .vlist-r{display:table-row}.katex .vlist{display:table-cell;position:relative;vertical-align:bottom}.katex .vlist>span{display:block;height:0;position:relative}.katex .vlist>span>span{display:inline-block}.katex .vlist>span>.pstrut{overflow:hidden;width:0}.katex .vlist-t2{margin-right:-2px}.katex .vlist-s{display:table-cell;font-size:1px;min-width:2px;vertical-align:bottom;width:2px}.katex .katex-vbox{align-items:baseline;display:inline-flex;flex-direction:column}.katex .katex-thinbox{display:inline-flex;flex-direction:row;max-width:0;width:0}.katex .msupsub{text-align:left}.katex .mfrac>span>span{text-align:center}.katex .mfrac .frac-line{border-bottom-style:solid;display:inline-block;width:100%}.katex .katex-hdashline,.katex .katex-hline,.katex .katex-overline .overline-line,.katex .katex-rule,.katex .katex-underline .underline-line,.katex .mfrac .frac-line{min-height:1px}.katex .mspace{display:inline-block}.katex .katex-smash{display:inline;line-height:0}.katex .clap,.katex .llap,.katex .rlap{position:relative;width:0}.katex .clap>.katex-inner,.katex .llap>.katex-inner,.katex .rlap>.katex-inner{position:absolute}.katex .clap>.katex-fix,.katex .llap>.katex-fix,.katex .rlap>.katex-fix{display:inline-block}.katex .llap>.katex-inner{right:0}.katex .clap>.katex-inner,.katex .rlap>.katex-inner{left:0}.katex .clap>.katex-inner>span{margin-left:-50%;margin-right:50%}.katex .katex-rule{border:0 solid;display:inline-block;position:relative}.katex .katex-hline,.katex .katex-overline .overline-line,.katex .katex-underline .underline-line{border-bottom-style:solid;display:inline-block;width:100%}.katex .katex-hdashline{border-bottom-style:dashed;display:inline-block;width:100%}.katex .sqrt>.katex-root{margin-left:.2777777778em;margin-right:-.5555555556em}.katex .fontsize-ensurer.reset-size1.size1,.katex .katex-sizing.reset-size1.size1{font-size:1em}.katex .fontsize-ensurer.reset-size1.size2,.katex .katex-sizing.reset-size1.size2{font-size:1.2em}.katex .fontsize-ensurer.reset-size1.size3,.katex .katex-sizing.reset-size1.size3{font-size:1.4em}.katex .fontsize-ensurer.reset-size1.size4,.katex .katex-sizing.reset-size1.size4{font-size:1.6em}.katex .fontsize-ensurer.reset-size1.size5,.katex .katex-sizing.reset-size1.size5{font-size:1.8em}.katex .fontsize-ensurer.reset-size1.size6,.katex .katex-sizing.reset-size1.size6{font-size:2em}.katex .fontsize-ensurer.reset-size1.size7,.katex .katex-sizing.reset-size1.size7{font-size:2.4em}.katex .fontsize-ensurer.reset-size1.size8,.katex .katex-sizing.reset-size1.size8{font-size:2.88em}.katex .fontsize-ensurer.reset-size1.size9,.katex .katex-sizing.reset-size1.size9{font-size:3.456em}.katex .fontsize-ensurer.reset-size1.size10,.katex .katex-sizing.reset-size1.size10{font-size:4.148em}.katex .fontsize-ensurer.reset-size1.size11,.katex .katex-sizing.reset-size1.size11{font-size:4.976em}.katex .fontsize-ensurer.reset-size2.size1,.katex .katex-sizing.reset-size2.size1{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size2.size2,.katex .katex-sizing.reset-size2.size2{font-size:1em}.katex .fontsize-ensurer.reset-size2.size3,.katex .katex-sizing.reset-size2.size3{font-size:1.1666666667em}.katex .fontsize-ensurer.reset-size2.size4,.katex .katex-sizing.reset-size2.size4{font-size:1.3333333333em}.katex .fontsize-ensurer.reset-size2.size5,.katex .katex-sizing.reset-size2.size5{font-size:1.5em}.katex .fontsize-ensurer.reset-size2.size6,.katex .katex-sizing.reset-size2.size6{font-size:1.6666666667em}.katex .fontsize-ensurer.reset-size2.size7,.katex .katex-sizing.reset-size2.size7{font-size:2em}.katex .fontsize-ensurer.reset-size2.size8,.katex .katex-sizing.reset-size2.size8{font-size:2.4em}.katex .fontsize-ensurer.reset-size2.size9,.katex .katex-sizing.reset-size2.size9{font-size:2.88em}.katex .fontsize-ensurer.reset-size2.size10,.katex .katex-sizing.reset-size2.size10{font-size:3.4566666667em}.katex .fontsize-ensurer.reset-size2.size11,.katex .katex-sizing.reset-size2.size11{font-size:4.1466666667em}.katex .fontsize-ensurer.reset-size3.size1,.katex .katex-sizing.reset-size3.size1{font-size:.7142857143em}.katex .fontsize-ensurer.reset-size3.size2,.katex .katex-sizing.reset-size3.size2{font-size:.8571428571em}.katex .fontsize-ensurer.reset-size3.size3,.katex .katex-sizing.reset-size3.size3{font-size:1em}.katex .fontsize-ensurer.reset-size3.size4,.katex .katex-sizing.reset-size3.size4{font-size:1.1428571429em}.katex .fontsize-ensurer.reset-size3.size5,.katex .katex-sizing.reset-size3.size5{font-size:1.2857142857em}.katex .fontsize-ensurer.reset-size3.size6,.katex .katex-sizing.reset-size3.size6{font-size:1.4285714286em}.katex .fontsize-ensurer.reset-size3.size7,.katex .katex-sizing.reset-size3.size7{font-size:1.7142857143em}.katex .fontsize-ensurer.reset-size3.size8,.katex .katex-sizing.reset-size3.size8{font-size:2.0571428571em}.katex .fontsize-ensurer.reset-size3.size9,.katex .katex-sizing.reset-size3.size9{font-size:2.4685714286em}.katex .fontsize-ensurer.reset-size3.size10,.katex .katex-sizing.reset-size3.size10{font-size:2.9628571429em}.katex .fontsize-ensurer.reset-size3.size11,.katex .katex-sizing.reset-size3.size11{font-size:3.5542857143em}.katex .fontsize-ensurer.reset-size4.size1,.katex .katex-sizing.reset-size4.size1{font-size:.625em}.katex .fontsize-ensurer.reset-size4.size2,.katex .katex-sizing.reset-size4.size2{font-size:.75em}.katex .fontsize-ensurer.reset-size4.size3,.katex .katex-sizing.reset-size4.size3{font-size:.875em}.katex .fontsize-ensurer.reset-size4.size4,.katex .katex-sizing.reset-size4.size4{font-size:1em}.katex .fontsize-ensurer.reset-size4.size5,.katex .katex-sizing.reset-size4.size5{font-size:1.125em}.katex .fontsize-ensurer.reset-size4.size6,.katex .katex-sizing.reset-size4.size6{font-size:1.25em}.katex .fontsize-ensurer.reset-size4.size7,.katex .katex-sizing.reset-size4.size7{font-size:1.5em}.katex .fontsize-ensurer.reset-size4.size8,.katex .katex-sizing.reset-size4.size8{font-size:1.8em}.katex .fontsize-ensurer.reset-size4.size9,.katex .katex-sizing.reset-size4.size9{font-size:2.16em}.katex .fontsize-ensurer.reset-size4.size10,.katex .katex-sizing.reset-size4.size10{font-size:2.5925em}.katex .fontsize-ensurer.reset-size4.size11,.katex .katex-sizing.reset-size4.size11{font-size:3.11em}.katex .fontsize-ensurer.reset-size5.size1,.katex .katex-sizing.reset-size5.size1{font-size:.5555555556em}.katex .fontsize-ensurer.reset-size5.size2,.katex .katex-sizing.reset-size5.size2{font-size:.6666666667em}.katex .fontsize-ensurer.reset-size5.size3,.katex .katex-sizing.reset-size5.size3{font-size:.7777777778em}.katex .fontsize-ensurer.reset-size5.size4,.katex .katex-sizing.reset-size5.size4{font-size:.8888888889em}.katex .fontsize-ensurer.reset-size5.size5,.katex .katex-sizing.reset-size5.size5{font-size:1em}.katex .fontsize-ensurer.reset-size5.size6,.katex .katex-sizing.reset-size5.size6{font-size:1.1111111111em}.katex .fontsize-ensurer.reset-size5.size7,.katex .katex-sizing.reset-size5.size7{font-size:1.3333333333em}.katex .fontsize-ensurer.reset-size5.size8,.katex .katex-sizing.reset-size5.size8{font-size:1.6em}.katex .fontsize-ensurer.reset-size5.size9,.katex .katex-sizing.reset-size5.size9{font-size:1.92em}.katex .fontsize-ensurer.reset-size5.size10,.katex .katex-sizing.reset-size5.size10{font-size:2.3044444444em}.katex .fontsize-ensurer.reset-size5.size11,.katex .katex-sizing.reset-size5.size11{font-size:2.7644444444em}.katex .fontsize-ensurer.reset-size6.size1,.katex .katex-sizing.reset-size6.size1{font-size:.5em}.katex .fontsize-ensurer.reset-size6.size2,.katex .katex-sizing.reset-size6.size2{font-size:.6em}.katex .fontsize-ensurer.reset-size6.size3,.katex .katex-sizing.reset-size6.size3{font-size:.7em}.katex .fontsize-ensurer.reset-size6.size4,.katex .katex-sizing.reset-size6.size4{font-size:.8em}.katex .fontsize-ensurer.reset-size6.size5,.katex .katex-sizing.reset-size6.size5{font-size:.9em}.katex .fontsize-ensurer.reset-size6.size6,.katex .katex-sizing.reset-size6.size6{font-size:1em}.katex .fontsize-ensurer.reset-size6.size7,.katex .katex-sizing.reset-size6.size7{font-size:1.2em}.katex .fontsize-ensurer.reset-size6.size8,.katex .katex-sizing.reset-size6.size8{font-size:1.44em}.katex .fontsize-ensurer.reset-size6.size9,.katex .katex-sizing.reset-size6.size9{font-size:1.728em}.katex .fontsize-ensurer.reset-size6.size10,.katex .katex-sizing.reset-size6.size10{font-size:2.074em}.katex .fontsize-ensurer.reset-size6.size11,.katex .katex-sizing.reset-size6.size11{font-size:2.488em}.katex .fontsize-ensurer.reset-size7.size1,.katex .katex-sizing.reset-size7.size1{font-size:.4166666667em}.katex .fontsize-ensurer.reset-size7.size2,.katex .katex-sizing.reset-size7.size2{font-size:.5em}.katex .fontsize-ensurer.reset-size7.size3,.katex .katex-sizing.reset-size7.size3{font-size:.5833333333em}.katex .fontsize-ensurer.reset-size7.size4,.katex .katex-sizing.reset-size7.size4{font-size:.6666666667em}.katex .fontsize-ensurer.reset-size7.size5,.katex .katex-sizing.reset-size7.size5{font-size:.75em}.katex .fontsize-ensurer.reset-size7.size6,.katex .katex-sizing.reset-size7.size6{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size7.size7,.katex .katex-sizing.reset-size7.size7{font-size:1em}.katex .fontsize-ensurer.reset-size7.size8,.katex .katex-sizing.reset-size7.size8{font-size:1.2em}.katex .fontsize-ensurer.reset-size7.size9,.katex .katex-sizing.reset-size7.size9{font-size:1.44em}.katex .fontsize-ensurer.reset-size7.size10,.katex .katex-sizing.reset-size7.size10{font-size:1.7283333333em}.katex .fontsize-ensurer.reset-size7.size11,.katex .katex-sizing.reset-size7.size11{font-size:2.0733333333em}.katex .fontsize-ensurer.reset-size8.size1,.katex .katex-sizing.reset-size8.size1{font-size:.3472222222em}.katex .fontsize-ensurer.reset-size8.size2,.katex .katex-sizing.reset-size8.size2{font-size:.4166666667em}.katex .fontsize-ensurer.reset-size8.size3,.katex .katex-sizing.reset-size8.size3{font-size:.4861111111em}.katex .fontsize-ensurer.reset-size8.size4,.katex .katex-sizing.reset-size8.size4{font-size:.5555555556em}.katex .fontsize-ensurer.reset-size8.size5,.katex .katex-sizing.reset-size8.size5{font-size:.625em}.katex .fontsize-ensurer.reset-size8.size6,.katex .katex-sizing.reset-size8.size6{font-size:.6944444444em}.katex .fontsize-ensurer.reset-size8.size7,.katex .katex-sizing.reset-size8.size7{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size8.size8,.katex .katex-sizing.reset-size8.size8{font-size:1em}.katex .fontsize-ensurer.reset-size8.size9,.katex .katex-sizing.reset-size8.size9{font-size:1.2em}.katex .fontsize-ensurer.reset-size8.size10,.katex .katex-sizing.reset-size8.size10{font-size:1.4402777778em}.katex .fontsize-ensurer.reset-size8.size11,.katex .katex-sizing.reset-size8.size11{font-size:1.7277777778em}.katex .fontsize-ensurer.reset-size9.size1,.katex .katex-sizing.reset-size9.size1{font-size:.2893518519em}.katex .fontsize-ensurer.reset-size9.size2,.katex .katex-sizing.reset-size9.size2{font-size:.3472222222em}.katex .fontsize-ensurer.reset-size9.size3,.katex .katex-sizing.reset-size9.size3{font-size:.4050925926em}.katex .fontsize-ensurer.reset-size9.size4,.katex .katex-sizing.reset-size9.size4{font-size:.462962963em}.katex .fontsize-ensurer.reset-size9.size5,.katex .katex-sizing.reset-size9.size5{font-size:.5208333333em}.katex .fontsize-ensurer.reset-size9.size6,.katex .katex-sizing.reset-size9.size6{font-size:.5787037037em}.katex .fontsize-ensurer.reset-size9.size7,.katex .katex-sizing.reset-size9.size7{font-size:.6944444444em}.katex .fontsize-ensurer.reset-size9.size8,.katex .katex-sizing.reset-size9.size8{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size9.size9,.katex .katex-sizing.reset-size9.size9{font-size:1em}.katex .fontsize-ensurer.reset-size9.size10,.katex .katex-sizing.reset-size9.size10{font-size:1.2002314815em}.katex .fontsize-ensurer.reset-size9.size11,.katex .katex-sizing.reset-size9.size11{font-size:1.4398148148em}.katex .fontsize-ensurer.reset-size10.size1,.katex .katex-sizing.reset-size10.size1{font-size:.2410800386em}.katex .fontsize-ensurer.reset-size10.size2,.katex .katex-sizing.reset-size10.size2{font-size:.2892960463em}.katex .fontsize-ensurer.reset-size10.size3,.katex .katex-sizing.reset-size10.size3{font-size:.337512054em}.katex .fontsize-ensurer.reset-size10.size4,.katex .katex-sizing.reset-size10.size4{font-size:.3857280617em}.katex .fontsize-ensurer.reset-size10.size5,.katex .katex-sizing.reset-size10.size5{font-size:.4339440694em}.katex .fontsize-ensurer.reset-size10.size6,.katex .katex-sizing.reset-size10.size6{font-size:.4821600771em}.katex .fontsize-ensurer.reset-size10.size7,.katex .katex-sizing.reset-size10.size7{font-size:.5785920926em}.katex .fontsize-ensurer.reset-size10.size8,.katex .katex-sizing.reset-size10.size8{font-size:.6943105111em}.katex .fontsize-ensurer.reset-size10.size9,.katex .katex-sizing.reset-size10.size9{font-size:.8331726133em}.katex .fontsize-ensurer.reset-size10.size10,.katex .katex-sizing.reset-size10.size10{font-size:1em}.katex .fontsize-ensurer.reset-size10.size11,.katex .katex-sizing.reset-size10.size11{font-size:1.1996142719em}.katex .fontsize-ensurer.reset-size11.size1,.katex .katex-sizing.reset-size11.size1{font-size:.2009646302em}.katex .fontsize-ensurer.reset-size11.size2,.katex .katex-sizing.reset-size11.size2{font-size:.2411575563em}.katex .fontsize-ensurer.reset-size11.size3,.katex .katex-sizing.reset-size11.size3{font-size:.2813504823em}.katex .fontsize-ensurer.reset-size11.size4,.katex .katex-sizing.reset-size11.size4{font-size:.3215434084em}.katex .fontsize-ensurer.reset-size11.size5,.katex .katex-sizing.reset-size11.size5{font-size:.3617363344em}.katex .fontsize-ensurer.reset-size11.size6,.katex .katex-sizing.reset-size11.size6{font-size:.4019292605em}.katex .fontsize-ensurer.reset-size11.size7,.katex .katex-sizing.reset-size11.size7{font-size:.4823151125em}.katex .fontsize-ensurer.reset-size11.size8,.katex .katex-sizing.reset-size11.size8{font-size:.578778135em}.katex .fontsize-ensurer.reset-size11.size9,.katex .katex-sizing.reset-size11.size9{font-size:.6945337621em}.katex .fontsize-ensurer.reset-size11.size10,.katex .katex-sizing.reset-size11.size10{font-size:.8336012862em}.katex .fontsize-ensurer.reset-size11.size11,.katex .katex-sizing.reset-size11.size11{font-size:1em}.katex .delimsizing.size1{font-family:KaTeX_Size1}.katex .delimsizing.size2{font-family:KaTeX_Size2}.katex .delimsizing.size3{font-family:KaTeX_Size3}.katex .delimsizing.size4{font-family:KaTeX_Size4}.katex .delimsizing.mult .delim-size1>span{font-family:KaTeX_Size1}.katex .delimsizing.mult .delim-size4>span{font-family:KaTeX_Size4}.katex .nulldelimiter{display:inline-block;width:.12em}.katex .delimcenter,.katex .op-symbol{position:relative}.katex .op-symbol.small-op{font-family:KaTeX_Size1}.katex .op-symbol.large-op{font-family:KaTeX_Size2}.katex .katex-accent>.vlist-t,.katex .op-limits>.vlist-t{text-align:center}.katex .katex-accent .accent-body{position:relative}.katex .katex-accent .accent-body:not(.accent-full){width:0}.katex .katex-overlay{display:block}.katex .mtable .vertical-separator{display:inline-block;min-width:1px}.katex .mtable .arraycolsep{display:inline-block}.katex .mtable .col-align-c>.vlist-t{text-align:center}.katex .mtable .col-align-l>.vlist-t{text-align:left}.katex .mtable .col-align-r>.vlist-t{text-align:right}.katex .svg-align{text-align:left}.katex svg{fill:currentColor;stroke:currentColor;display:block;height:inherit;position:absolute;width:100%}.katex svg path{stroke:none}.katex svg{fill-rule:nonzero;fill-opacity:1;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1}.katex img{border-style:none;max-height:none;max-width:none;min-height:0;min-width:0}.katex .katex-stretchy{display:block;overflow:hidden;position:relative;width:100%}.katex .katex-stretchy:after,.katex .katex-stretchy:before{content:""}.katex .hide-tail{overflow:hidden;position:relative;width:100%}.katex .halfarrow-left{left:0;overflow:hidden;position:absolute;width:50.2%}.katex .halfarrow-right{overflow:hidden;position:absolute;right:0;width:50.2%}.katex .brace-left{left:0;overflow:hidden;position:absolute;width:25.1%}.katex .brace-center{left:25%;overflow:hidden;position:absolute;width:50%}.katex .brace-right{overflow:hidden;position:absolute;right:0;width:25.1%}.katex .x-arrow-pad{padding:0 .5em}.katex .cd-arrow-pad{padding:0 .55556em 0 .27778em}.katex .mover,.katex .munder,.katex .x-arrow{text-align:center}.katex .boxpad{padding:0 .3em}.katex .fbox,.katex .fcolorbox{border:.04em solid;box-sizing:border-box}.katex .cancel-pad{padding:0 .2em}.katex .cancel-lap{margin-left:-.2em;margin-right:-.2em}.katex .katex-sout{border-bottom-style:solid;border-bottom-width:.08em}.katex .angl{border-right:.049em solid;border-top:.049em solid;box-sizing:border-box;margin-right:.03889em}.katex .anglpad{padding:0 .03889em}.katex .reflectbox{display:inline-block;transform:scaleX(-1)}.katex .eqn-num:before{content:"(" counter(katexEqnNo) ")";counter-increment:katexEqnNo}.katex .mml-eqn-num:before{content:"(" counter(mmlEqnNo) ")";counter-increment:mmlEqnNo}.katex .mtr-glue{width:50%}.katex .cd-vert-arrow{display:inline-block;position:relative}.katex .cd-label-left{display:inline-block;position:absolute;right:calc(50% + .3em);text-align:left}.katex .cd-label-right{display:inline-block;left:calc(50% + .3em);position:absolute;text-align:right}.katex-display{display:block;margin:1em 0;text-align:center}.katex-display>.katex{display:block;text-align:center;white-space:nowrap}.katex-display>.katex>.katex-html{display:block;position:relative}.katex-display>.katex>.katex-html>.katex-tag{position:absolute;right:0}.katex-display.leqno>.katex>.katex-html>.katex-tag{left:0;right:auto}.katex-display.fleqn>.katex{padding-left:2em;text-align:left}body{counter-reset:katexEqnNo mmlEqnNo}
+
+
+/* 个人主页浅色主题。构建单文件时，字体和授权会一起写入页面。 */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url("../../assets/fonts/inter-latin.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:500 600;font-display:swap;src:url("../../assets/fonts/newsreader-latin.woff2") format("woff2")}
+:root{
+  color-scheme:light;
+  --luka-bg:#FAF9F7;--luka-text:#3D3929;--luka-heading:#2B2819;--luka-secondary:#756E61;
+  --luka-accent:#C2714F;--luka-accent-text:#AD5B3A;--luka-hairline:rgba(61,57,41,.11);
+  --luka-font-serif:"Newsreader","Songti SC","Noto Serif SC",Georgia,serif;
+  --luka-font-sans:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
 }
-document.addEventListener('DOMContentLoaded',()=>{
- const note=document.getElementById('lab-load');
- if(!note.querySelector('button'))note.hidden=true;
-});
-</script><!-- selection:start --><style>
+body{margin:0;background-color:var(--luka-bg)}
+/* 整篇文章只占一栏。可调的页面宽度、目录宽度和栏间距均在这里。 */
+#optics-post{--column:748px;--toc:222px;--gap:clamp(40px,5.6vw,86px);--inset:clamp(28px,6vw,100px);
+  --ink:var(--luka-text);--sub:var(--luka-secondary);--accent:var(--luka-accent-text);--line:var(--luka-hairline);--type:16px;
+  --title:var(--luka-font-serif);--sans:var(--luka-font-sans);
+  --body-font:"Times New Roman","Liberation Serif",Times,"Songti SC",SimSun,STSong,"Noto Serif CJK SC","Noto Serif SC",serif;
+  color:var(--ink);font:400 var(--type)/1.65 var(--sans);background-color:var(--luka-bg);-webkit-font-smoothing:antialiased}
+#optics-post ::selection{background:color-mix(in srgb,var(--luka-accent) 28%,transparent)}
+#optics-post :is(.stage,.book,#big) svg [fill="white"]{fill:var(--luka-bg)}
+#optics-post *{box-sizing:border-box}
+#optics-post :where(p,h1,h2,figure,ul,ol){margin:0;padding:0}
+#optics-post [hidden]{display:none!important}
+#optics-post .layout{display:grid;grid-template-columns:var(--toc) minmax(0,var(--column));gap:var(--gap);
+  max-width:calc(var(--column) + var(--toc) + var(--gap));width:calc(100% - 2 * var(--inset));margin:0 auto;align-items:start;padding:clamp(42px,5vw,80px) 0 86px}
+#optics-post :where(button,summary,input){font:inherit;cursor:pointer;color:inherit}
+#optics-post button{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:none;padding:0;border:0}
+#optics-post :where(button,a,summary,input):focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+#optics-post a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
+#optics-post :where(a,button):hover{color:var(--accent)}
+#optics-post .rail{position:sticky;top:clamp(26px,5vw,80px);max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:thin;align-self:start}
+/* 侧栏独立左移，正文起点和宽度保持不变。 */
+@media(min-width:991px){
+  #optics-post .rail{width:178px;margin-left:clamp(-64px,calc(28px - var(--inset)),0px)}
+}
+#optics-post .rail-list{list-style:none}
+#optics-post .rail-list li>:is(a,span){display:flex;align-items:baseline;gap:9px;line-height:1.5;text-decoration:none;padding:7px 0 7px 10px;color:var(--sub);font-size:14px}
+#optics-post .rail-list [aria-current]{font-weight:500;color:var(--accent);border-left:2px solid currentColor;padding-left:8px}
+#optics-post .rail-list li:nth-child(6){margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+#optics-post .rail-list b{font-weight:inherit;font-variant-numeric:tabular-nums}
+#optics-post .rail-list a:hover{text-decoration:underline;text-underline-offset:5px}
+
+#optics-post #toggle{display:none}
+#optics-post article{min-width:0}
+#optics-post header{margin-bottom:21px}
+
+#optics-post h1,#optics-post h2{font-family:var(--title);font-weight:600;color:var(--luka-heading);letter-spacing:-.01em}
+#optics-post h1{font-size:32px;line-height:1.15}
+#optics-post h2{font-size:25px;line-height:1.25;margin:0 0 20px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+#optics-post article p,#optics-post .book figcaption>span,#optics-post .numbered .eqno{font-family:var(--body-font)}
+#optics-post article p{text-align:start;overflow-wrap:break-word}
+#optics-post article p+p{margin-top:14px}
+#optics-post section{margin-top:42px}
+#optics-post :where(section,figure,header){scroll-margin-top:28px}
+/* 保留 KaTeX 的标准 HTML 布局和数学符号字体。正文中的数字、函数及变量采用 Times。 */
+#optics-post .katex{font-size:1.1em}
+#optics-post .katex :is(.mathnormal,.boldsymbol,.mathit){font-family:"Times New Roman",KaTeX_Math,serif}
+#optics-post .katex :is(.mord,.mop):not(:has(*)):not(.mathnormal,.boldsymbol,.mathit){font-family:"Times New Roman",KaTeX_Main,serif}
+#optics-post article p .katex{white-space:nowrap}
+#optics-post .katex-display{margin:0}
+#optics-post .eqsteps .katex-display>.katex{font-size:18px}
+#optics-post .equation{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;margin:24px 0 26px}
+#optics-post .eqsteps{grid-column:2;display:grid;justify-items:center;row-gap:14px}
+#optics-post .numbered .eqno{grid-column:3;justify-self:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+#optics-post #dx,#optics-post #deg{font-family:var(--body-font)}
+#optics-post #example{display:inline-block;white-space:nowrap}
+@media(max-width:600px){
+  #optics-post .equation{margin:20px 0 22px;grid-template-columns:minmax(0,1fr);row-gap:9px}
+  #optics-post .eqsteps{grid-column:1}
+  #optics-post .numbered .eqno{grid-column:1;grid-row:2}
+}
+#optics-post .lab{
+  zoom:.9;width:90%;margin:25px auto 26px;position:relative;isolation:isolate;
+  --frame-inset:clamp(12px,2vw,19px);--frame-gap:6px;
+  --outer-radius:22px;--inner-radius:18.5px;padding:10px 8px;
+}
+#optics-post .lab-frame{
+  position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;
+  fill:none;stroke-width:1.5px;
+}
+/* 单独设置内弧半径，让内外两道线在转角处的弯曲程度更接近。 */
+#optics-post .lab-frame rect{
+  x:var(--edge);y:var(--edge);
+  width:calc(100% - 2 * var(--edge));height:calc(100% - 2 * var(--edge));
+}
+#optics-post .lab-frame .outer{--edge:.75px;rx:var(--outer-radius);stroke:#b4aa9b}
+#optics-post .lab-frame .inner{--edge:calc(2.25px + var(--frame-gap));rx:var(--inner-radius);stroke:rgba(61,57,41,.19)}
+#optics-post .lab .bar,#optics-post .lab .controls{margin-inline:var(--frame-inset);padding-inline:0}
+#optics-post .lab #no3d{margin:0 var(--frame-inset) 16px}
+#optics-post .bar,#optics-post .bar-left,#optics-post .control,#optics-post .readout,#optics-post .angle label{display:flex;align-items:center}
+#optics-post .bar{min-height:47px;justify-content:space-between;padding:0;gap:12px;border-bottom:1px solid var(--line)}
+#optics-post .bar-left{gap:25px}
+#optics-post .bar button{font-size:var(--type);padding:10px 0;line-height:1.75;border-bottom:2px solid transparent;color:var(--sub)}
+#optics-post .bar button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:500}
+#optics-post .bar button:hover,#optics-post .book-actions button:hover{color:var(--accent)}
+#optics-post #home svg,#optics-post .book-actions svg,#optics-post #toggle svg{width:16px;height:16px;stroke-width:1.65;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round}
+#optics-post .stage{width:100%;position:relative;isolation:isolate;aspect-ratio:1.94;min-height:280px;max-height:416px;overflow:hidden}
+#optics-post #volume,#optics-post #plane,#optics-post #geometry{position:absolute;inset:0}
+#optics-post #volume canvas,#optics-post #volume svg,#optics-post #field>canvas,#optics-post #field>svg,#optics-post #vectors>svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+#optics-post #volume canvas{touch-action:none}
+#optics-post #volume svg{pointer-events:none}
+#optics-post #plane,#optics-post #geometry{display:flex;align-items:center;justify-content:center}
+#optics-post #field{position:relative;height:94%;aspect-ratio:1.62;max-width:100%}
+#optics-post #geometry{padding:8px;gap:1.5%}
+#optics-post #vectors,#optics-post #schematic{display:block;width:49%;position:relative}
+#optics-post #vectors{aspect-ratio:1.74}
+#optics-post #schematic svg{display:block;width:100%;height:auto}
+#optics-post .controls{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:14px 0}
+#optics-post .control,#optics-post .readout{font-size:var(--type);gap:10px;white-space:nowrap}
+#optics-post .angle{flex:1;max-width:410px}
+#optics-post .angle label{gap:5px}
+#optics-post .readout{gap:8px}
+#optics-post .readout output,#optics-post #deg{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500;font-size:var(--type);white-space:nowrap}
+#optics-post #dx{display:inline-flex;align-items:center;gap:4px}
+#optics-post #deg{min-width:32px}
+#optics-post input[type=range]{margin:0;flex:1;width:110px;min-width:65px;appearance:none;background:transparent;height:30px;--p:50%}
+#optics-post input::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,var(--accent) var(--p),color-mix(in srgb,var(--sub) 32%,var(--luka-bg)) var(--p))}
+#optics-post input::-moz-range-track{height:3px;background:linear-gradient(to right,var(--accent) var(--p),color-mix(in srgb,var(--sub) 32%,var(--luka-bg)) var(--p))}
+#optics-post input::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:var(--accent);margin-top:-6px}
+#optics-post input::-moz-range-thumb{border:0;border-radius:50%;background:var(--accent);width:15px;height:15px}
+
+#optics-post .book{margin:27px 0 24px}
+#optics-post .book .art{width:100%;cursor:zoom-in;display:block;color:black}
+#optics-post .book .art>svg{width:100%;height:auto;display:block}
+#optics-post .book figcaption{display:grid;grid-template-columns:minmax(50px,1fr) auto minmax(50px,1fr);margin-top:13px;gap:6px;align-items:center;text-align:center;font-size:var(--type)}
+#optics-post .book figcaption>span{grid-column:2}
+#optics-post .book figcaption b{font-weight:600;color:var(--luka-heading);padding-right:11px}
+#optics-post .book-actions{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+#optics-post .book-actions button{padding:4px;color:var(--sub);font-size:var(--type)}
+#optics-post .book-actions svg{width:15px;height:15px}
+#optics-post .book-actions button:last-child{display:none}
+
+#optics-post dialog{border:0;padding:18px 24px 28px;max-height:94vh;max-width:min(96vw,1670px);background:var(--luka-bg);color:var(--ink);width:94vw}
+#optics-post dialog::backdrop{background:color-mix(in srgb,var(--luka-bg) 96%,transparent)}
+#optics-post .dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:20px}
+#optics-post #big{overflow:auto;overscroll-behavior:contain}
+#optics-post #big svg{display:block;height:auto;min-width:760px;width:100%}
+#optics-post #big.enlarged svg{width:160%;min-width:1160px}
+#optics-post .dialog-bar div{display:flex;gap:16px;flex-shrink:0}
+#optics-post .dialog-bar button{padding:4px}
+@media(max-width:1140px){#optics-post{--inset:4.8vw;--gap:4vw;--toc:204px}
+#optics-post .controls{gap:12px;padding-inline:13px}#optics-post .angle{max-width:382px}#optics-post .control{gap:7px}
+#optics-post .book-actions button span{display:none}#optics-post .book-actions button:last-child{display:flex}}
+@media(max-width:990px){
+#optics-post .layout{display:block;width:min(calc(100% - 9.5vw),var(--column));padding:20px 0 54px}
+#optics-post .rail{position:relative;top:0;max-height:none;overflow:visible;margin-bottom:18px}
+#optics-post #toggle{display:flex;gap:7px;color:var(--sub);font:var(--type) var(--sans);padding:9px 0}
+#optics-post #toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#optics-post nav:not(.open) #navbody{display:none}
+#optics-post .rail-list li>:is(a,span){padding-block:8px}
+
+}
+@media(max-width:740px){
+#optics-post .layout{width:calc(100% - 36px)}
+#optics-post .controls{display:flex;gap:14px;padding:10px 0}
+#optics-post .angle{max-width:none}
+#optics-post .stage{min-height:258px;aspect-ratio:1.55}
+#optics-post .control,#optics-post .readout{font-size:var(--type)}
+#optics-post .readout{margin-left:auto}
+#optics-post .bar{padding:0 12px;gap:8px}
+#optics-post .bar-left{gap:15px}
+
+#optics-post .bar button{font-size:var(--type)}
+
+#optics-post .book-actions button span{display:none}
+#optics-post .book-actions{gap:1px}
+#optics-post .book figcaption{font-size:var(--type);display:flex;justify-content:space-between;gap:2px}
+#optics-post .book figcaption b{padding-right:7px}
+#optics-post dialog{padding:12px}
+#optics-post .dialog-bar{font-size:var(--type)}
+#optics-post .dialog-bar div{gap:4px}
+}
+@media(max-width:600px){#optics-post h2{font-size:23px}}
+@media(max-width:540px){
+#optics-post #volume canvas{touch-action:pan-y}
+#optics-post #geometry{flex-direction:column;padding:4px}
+#optics-post #vectors,#optics-post #schematic{height:49%;width:auto;aspect-ratio:1.74}
+#optics-post #schematic svg{height:100%}
+#optics-post .stage:has(#geometry:not([hidden])){aspect-ratio:1.03}
+#optics-post #field{width:100%;height:auto}
+#optics-post .stage{aspect-ratio:1.26;min-height:248px}
+#optics-post #home span{display:none}#optics-post .bar-left{flex:1;justify-content:space-between;gap:4px}
+#optics-post #home{padding:10px 3px 10px 12px}
+
+#optics-post .readout output,#optics-post #deg{font-size:var(--type)}
+#optics-post .lab{margin:20px auto;padding:8px 6px;--frame-inset:11px;--outer-radius:18px;--inner-radius:15px;--frame-gap:5px}
+#optics-post .lab .controls{gap:8px}
+#optics-post .book{margin:23px 0}
+#optics-post .bar button{white-space:nowrap}
+
+}
+@media(max-width:380px){#optics-post .lab{--frame-inset:10px}#optics-post .controls{flex-wrap:wrap;gap:6px}#optics-post .angle{flex-basis:100%}#optics-post .readout{gap:4px}#optics-post .controls{padding-inline:8px}#optics-post .bar{padding-inline:8px}#optics-post #home{padding-left:5px}#optics-post .bar button{font-size:var(--type)}#optics-post .readout-label{display:none}}
+@media print{#optics-post .rail,#optics-post .book-actions,#optics-post .bar{display:none}
+#optics-post .layout{display:block;padding:0;margin:auto;width:100%}#optics-post{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#optics-post figure,#optics-post .equation,#optics-post h2{break-inside:avoid}#optics-post h2{break-after:avoid}#optics-post article p{orphans:2;widows:2}}
+
+#optics-post .nowrap{white-space:nowrap}
+
+#optics-post .stage{background-color:var(--luka-bg)}
+#optics-post .bar button{white-space:nowrap}
+#optics-post .book-actions button,#optics-post .book-actions button:last-child{display:flex;padding:6px}
+#optics-post .book-actions svg{width:18px;height:18px}
+#optics-post .book figcaption{font-size:var(--type)}
+#optics-post #big svg{min-width:100%;width:100%}
+#optics-post #big.enlarged svg{width:170%;min-width:1070px}
+#optics-post dialog{border:1px solid var(--line)}
+#optics-post .dialog-bar{flex-wrap:wrap}
+#optics-post .book .art>svg.half{display:none}
+#optics-post p{line-break:strict;text-wrap:pretty}
+#optics-post .stage #volume canvas{touch-action:none}
+@media(max-width:1140px){
+  #optics-post .controls{padding-inline:0}
+}
+@media(max-width:740px){
+  #optics-post .bar{padding-inline:0}
+  #optics-post .book .art>svg.half{display:block;width:min(100%,430px);margin:0 auto 14px}
+  #optics-post .book .art>svg.both{display:none}
+  #optics-post .book figcaption{flex-wrap:wrap;gap:3px}
+  #optics-post .book-actions{gap:2px}
+  #optics-post .book-actions button{padding:4px}
+  #optics-post .book figcaption>span{white-space:nowrap}
+
+}
+@media(max-width:480px){
+  #optics-post .bar-left{gap:7px}
+  #optics-post #home{padding-left:0}
+  #optics-post #home svg{width:19px;height:19px}
+  #optics-post .bar{gap:10px}
+  #optics-post .controls{padding-inline:0}
+  #optics-post .readout .readout-label{display:none}
+  #optics-post .book-actions{margin-left:auto}
+}
+@media(max-width:366px){
+
+  #optics-post .bar-left{display:grid;grid-template-columns:auto auto;justify-content:space-around;gap:0;flex:1}
+  #optics-post .bar button{padding-block:5px}
+  #optics-post .book-actions{margin-top:0}
+}
+
+#optics-post #plot{position:absolute;inset:0;margin:0 8px}
+#optics-post #plot svg{width:100%;height:100%;display:block;position:relative}
+#optics-post #plot canvas{position:absolute;display:block}
+#optics-post #geometry{padding:13px 20px}
+#optics-post #geometry button{width:100%;height:100%;cursor:zoom-in}
+#optics-post #geometry img{width:100%;height:100%;object-fit:contain}
+#optics-post .stage:has(#geometry:not([hidden])){aspect-ratio:1.94}
+#optics-post #volume canvas{cursor:grab}
+#optics-post #volume canvas:active{cursor:grabbing}
+#optics-post .lab .controls{display:flex;gap:0 24px;flex-wrap:wrap;justify-content:space-between;padding-block:10px 12px}
+#optics-post .lab .range-row{display:flex;flex:1;gap:9px;align-items:center;white-space:nowrap;min-width:245px;min-height:37px}
+#optics-post .range-row output,#optics-post .lab .readout output{font-family:var(--body-font);font-size:18px;font-variant-numeric:tabular-nums}
+#optics-post .lab .readout{margin-inline-start:auto;gap:5px}
+#optics-post .lab .controls.pair{display:grid;grid-template-columns:1fr 1fr}
+#optics-post .pair .readout{grid-column:1/-1;justify-self:center;margin:6px 0 0}
+#optics-post .range-row label{display:flex;align-items:center;gap:6px}
+#optics-post .range-row input{min-width:55px;width:10px}
+#optics-post .book .art{max-width:var(--picture,100%);margin-inline:auto}
+#optics-post .art img,#optics-post #big img{display:block;width:100%;height:auto}
+#optics-post #big:not(.enlarged) img{height:auto;max-height:calc(90vh - 118px);object-fit:contain}
+#optics-post #big.enlarged img{width:170%;min-width:1070px}
+#optics-post .book figcaption>span{white-space:normal}
+#optics-post .book-actions{flex-shrink:0}
+#optics-post .book figcaption{grid-template-columns:minmax(82px,1fr) auto minmax(82px,1fr)}
+#optics-post .eqsteps{min-width:0;max-width:100%}
+#optics-post .eqsteps .katex-display{max-width:100%}
+#optics-post .equation.wide{grid-template-columns:minmax(0,1fr);row-gap:9px}
+#optics-post .wide .eqsteps,#optics-post .wide .eqno{grid-column:1}
+#optics-post .eqsteps .katex-display.over{overflow-x:auto;overflow-y:hidden;justify-self:stretch;padding-block:6px}
+#optics-post .eqsteps .over .katex{width:max-content;margin:auto}
+@media(max-width:740px){
+ #optics-post .lab .controls.pair{display:flex;flex-direction:column;gap:3px;align-items:stretch}
+ #optics-post .lab .range-row{min-width:0;flex-basis:100%;min-height:32px}
+ #optics-post .pair .readout{align-self:center}
+ #optics-post .controls:not(.pair) .readout{margin:6px auto 0}
+ #optics-post .stage:has(#geometry:not([hidden])){aspect-ratio:1.33}
+ #optics-post .book figcaption>span{flex:1;text-align:left}
+ #optics-post .lab .controls{flex-wrap:wrap;gap:0 6px}
+ #optics-post .bar-left{gap:10px}
+}
+@media(max-width:540px){
+ #optics-post .bar-left{gap:3px}
+ #optics-post .bar{gap:6px}
+ #optics-post .range-row{gap:6px}
+ #optics-post .lab .controls{padding-block:8px 12px}
+ #optics-post .lab #geometry{padding:6px 9px}
+}
+@media(max-width:366px){
+ #optics-post .bar-left{display:grid;gap:0 15px}
+ #optics-post .lab .range-row{gap:5px}
+ #optics-post .range-row input{min-width:35px}
+}
+#optics-post .book figcaption>span{text-wrap:balance}
+#optics-post .book figcaption b{white-space:nowrap}
+#optics-post .bench-symbol{position:absolute;pointer-events:none;line-height:1;transform:translate(-50%,-100%);color:#392d1f}
+#optics-post .bench-symbol .katex{font-size:19px}
+#optics-post .lab #plot:has(.curve){touch-action:pan-y;cursor:crosshair}
+#optics-post .sample{font-family:var(--body-font);font-size:17px;min-height:29px}
+#optics-post .pair .sample{grid-column:1/-1;justify-self:center;margin:6px 0 0}
+#optics-post article a[data-values]{display:inline-block}
+@media(max-width:740px){#optics-post .lab .sample{margin:6px auto 0}}
+@media(max-width:500px){#optics-post .bench-symbol{display:none}}
+#optics-post .sample{white-space:nowrap;line-height:1.65;text-align:center}
+#optics-post .sample .katex{font-size:1em}
+#optics-post .lab .controls .readout,#optics-post .lab .controls .sample{min-height:31px}
+@media(max-width:366px){#optics-post .sample{font-size:16px}}
+
+
+/* ============================================
+   Luka Homepage — warm terracotta palette, two-column layout
+   Colors and fonts live in the variables below.
+   ============================================ */
+
+:root {
+  color-scheme: light;
+  --luka-bg: #FAF9F7;
+  --luka-surface: #FFFFFF;
+  --luka-text: #3D3929;
+  --luka-heading: #2B2819;
+  --luka-secondary: #756E61;
+  --luka-accent: #C2714F;        /* decorative fills: dots, hover backgrounds */
+  --luka-accent-text: #AD5B3A;   /* text and links: higher contrast */
+  --luka-link-hover: color-mix(in srgb, var(--luka-accent-text) 84%, var(--luka-heading));
+  --luka-hover-glow: -5px 3px 18px;
+  --luka-action-hover-text: #FFFCFA;
+  --luka-accent-soft: rgba(194, 113, 79, 0.10);
+  --luka-hairline: rgba(61, 57, 41, 0.11);
+  --luka-border: rgba(194, 113, 79, 0.2);
+  --luka-card-shadow: rgba(194, 113, 79, 0.15);
+  --luka-font-serif: "Newsreader", "Songti SC", "Noto Serif SC", Georgia, serif;
+  --luka-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --luka-bg: #262624;
+    --luka-surface: #30302E;
+    --luka-text: #E8E6DC;
+    --luka-heading: #FAF9F5;
+    --luka-secondary: #B0AEA5;
+    --luka-accent: #D97757;
+    --luka-accent-text: #E49B85;
+    --luka-accent-soft: #392F2B;
+    --luka-hairline: #41413D;
+    --luka-border: #57453E;
+    --luka-card-shadow: rgba(0, 0, 0, 0.20);
+    --luka-hover-fill: #353533;
+    --luka-active-fill: #3B3B38;
+    --luka-active-text: var(--luka-heading);
+    --luka-action-fill: var(--luka-accent);
+    --luka-action-text: #141413;
+    --luka-action-hover-text: #0A0A09;
+    --luka-top-bar-fill: var(--luka-bg);
+    --luka-top-bar-filter: none;
+  }
+}
+
+/* Manual toggle */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --luka-bg: #262624;
+  --luka-surface: #30302E;
+  --luka-text: #E8E6DC;
+  --luka-heading: #FAF9F5;
+  --luka-secondary: #B0AEA5;
+  --luka-accent: #D97757;
+  --luka-accent-text: #E49B85;
+  --luka-accent-soft: #392F2B;
+  --luka-hairline: #41413D;
+  --luka-border: #57453E;
+  --luka-card-shadow: rgba(0, 0, 0, 0.20);
+  --luka-hover-fill: #353533;
+  --luka-active-fill: #3B3B38;
+  --luka-active-text: var(--luka-heading);
+  --luka-action-fill: var(--luka-accent);
+  --luka-action-text: #141413;
+  --luka-action-hover-text: #0A0A09;
+  --luka-top-bar-fill: var(--luka-bg);
+  --luka-top-bar-filter: none;
+}#optics-post {
+  --column:712px;
+  --title:var(--body-font);
+  --body-font:"Times New Roman","Songti SC",SimSun,"Noto Serif CJK SC",serif;
+  --type:16px;
+}
+#optics-post h1 {font-size:34px;line-height:1.3}
+#optics-post h2 {font-size:24px;line-height:1.4}
+#optics-post article p {line-height:1.85}
+#optics-post article p+p {margin-top:1.1em}
+#optics-post :is(.bar button,.control,.readout,.readout output,#deg,#toggle,.book figcaption,.dialog-bar) {font-size:14px}
+#optics-post .lab {background:var(--luka-surface);border-radius:var(--outer-radius)}
+#optics-post .lab-frame .outer {stroke:var(--luka-hairline)}
+#optics-post .lab-frame .inner {stroke:var(--luka-hairline)}
+/* The original plots contain dark ink and absolute intensity colours. */
+#optics-post :is(.stage,.book .art,#big) {
+  --luka-bg:#FAF9F7;--luka-text:#3D3929;--ink:var(--luka-text);
+  color-scheme:light;background-color:var(--luka-bg)
+}
+@media(max-width:600px){
+  #optics-post h1 {font-size:27px}
+  #optics-post {--inset:20px}
+}
+
+#optics-post .rail-list a {
+  -webkit-user-drag:none;
+  -webkit-user-select:text;
+  user-select:text;
+}
+#optics-post .rail-list a:is(:hover,:focus-visible) {
+  text-decoration:none;
+}
+
+@media (min-width:991px) {
+  /* Extend the scrollable box left without moving the list. */
+  #optics-post .rail {
+    box-sizing:content-box;
+    padding-left:14px;
+    translate:-14px 0;
+  }
+  #optics-post .rail-list {
+    padding-bottom:26px;
+  }
+}
+
+#optics-post #back-blog {
+  display:flex;
+  padding:7px 0;
+  margin-bottom:12px;
+  font-size:14px;
+  color:var(--sub);
+}
+/* Text links include the inline KaTeX values that change the experiment. */
+#optics-post :is(a,button) {
+  transition:color .3s ease-out,text-shadow .3s ease-out,box-shadow .3s ease-out;
+}
+#optics-post :is(a,button,#toggle,#back-blog):is(:hover,:focus-visible) {
+  color:var(--luka-link-hover);
+  text-shadow:var(--luka-hover-glow) currentColor;
+}
+@media(max-width:990px) {
+  #optics-post .rail nav {display:grid;grid-template-columns:1fr auto}
+  #optics-post #back-blog {justify-self:start;margin:0}
+  #optics-post #navbody {grid-column:1/-1}
+}
+
+#optics-post .book-actions button {
+  min-width:30px;
+  min-height:30px;
+  border-radius:50%;
+  transition:color .3s ease-out,box-shadow .3s ease-out;
+}
+#optics-post :is(#home,#toggle) svg {
+  transition:filter .3s ease-out;
+}
+#optics-post :is(#home,#toggle):is(:hover,:focus-visible) svg {
+  filter:drop-shadow(-2px 1px 4px currentColor);
+}
+#optics-post :is(.book-actions button,button.art,button#illustration):is(:hover,:focus-visible) {
+  color:var(--luka-link-hover);
+  box-shadow:var(--luka-hover-glow)
+    color-mix(in srgb,var(--luka-link-hover) var(--luka-glow-opacity,62%),transparent);
+}
+html[lang=en] #optics-post .rail-list a {overflow-wrap:anywhere}
+html[lang=en] #optics-post :is(.bar,.bar-left,.controls) {flex-wrap:wrap}
+html[lang=en] [data-copy="zh-CN"], html[lang="zh-CN"] [data-copy="en"] {display:none!important}
+#optics-post .book-actions {gap:8px}
+#optics-post .book-actions button[data-open] {order:1}
+#optics-post .book-actions button span {display:none}
+#optics-post .book-actions button svg {width:18px;height:18px}
+
+#optics-post #lab-load {
+  position:absolute; inset:0; z-index:3; display:grid; place-items:center;
+  color:#756e61; background:var(--luka-bg); font:14px var(--luka-font-sans);
+}
+#optics-post #lab-retry {color:#ad5b3a; padding:12px}
+#optics-post #lab-load:has(#lab-retry:not([hidden])) > span {display:none}
+#optics-post .bar[inert], #optics-post .controls[inert] {opacity:.55}
+#optics-post .eqsteps {min-width:0; max-width:100%}
+#optics-post .eqsteps .katex-display {max-width:100%; overflow-x:auto; overflow-y:hidden}
+#optics-post .eqsteps .katex-display .katex {width:max-content; margin:auto}
+</style>
+<!-- selection:start --><style>
 a, a *, img, [role="link"]{-webkit-user-drag:none}
 a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
 </style><script>(() => {
@@ -144,11 +623,11 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
 <h1 id="title"><span data-copy="zh-CN">菲涅耳方孔衍射</span><span data-copy="en">Fresnel diffraction by a square aperture</span></h1>
 </header>
 <p><span data-copy="zh-CN">用单色平行光垂直照射一个正方形小孔，在孔后放置与孔面平行的观察屏。靠近方孔时，屏上可以看到大致呈方形的亮区。细看亮区内部，明暗条纹分别沿两组对边展开，在横、竖亮纹相交的地方出现一排排亮斑。</span><span data-copy="en">A square aperture produces a roughly square patch of light on a nearby screen. Horizontal and vertical fringes intersect in rows of bright spots.</span></p>
-<figure id="experiment" class="lab" aria-label="菲涅耳方孔衍射交互演示">
+<figure id="experiment" aria-busy="true" class="lab" aria-label="菲涅耳方孔衍射交互演示">
 <svg class="lab-frame" aria-hidden="true" focusable="false">
   <rect class="outer"/><rect class="inner"/>
 </svg>
-<div class="bar">
+<div class="bar" inert>
 <div class="bar-left" role="group" aria-label="选择观察方式">
 <button id="space" aria-pressed="true"><span data-copy="zh-CN">三维装置</span><span data-copy="en">3D setup</span></button>
 <button id="cut" aria-pressed="false"><span data-copy="zh-CN">观察屏</span><span data-copy="en">Screen</span></button>
@@ -157,7 +636,10 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
 </div>
 <button id="home" aria-label="复位视角和参数" title="复位视角和参数"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .5 6"/></svg><span><span data-copy="zh-CN">复位</span><span data-copy="en">Reset</span></span></button>
 </div>
-<div class="stage"><div id="lab-load" role="status" style="position:absolute;inset:0;display:grid;place-items:center;z-index:3;color:var(--sub)"><span data-copy="zh-CN">正在加载实验…</span><span data-copy="en">Loading simulation…</span></div><div id="volume" role="img" aria-label="可旋转的菲涅耳方孔衍射实验装置"></div><div id="plot" hidden></div><div id="geometry" hidden><button id="illustration" type="button" aria-label="放大教材插图"></button></div></div><div class="controls pair"><div class="range-row"><label for="s-a"><span data-copy="zh-CN">半边长</span><span data-copy="en">Half-width</span> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></label><input type="range" id="s-a" min="0.3" max="0.7" step="0.05" value="0.5"><output for="s-a" id="v-a"></output></div>
+<div class="stage"><div id="lab-load" role="status">
+  <span data-copy="zh-CN">正在加载实验…</span><span data-copy="en">Loading simulation…</span>
+  <button hidden type="button" id="lab-retry"><span data-copy="zh-CN">重新加载实验</span><span data-copy="en">Retry simulation</span></button>
+</div><div id="volume" role="img" aria-label="可旋转的菲涅耳方孔衍射实验装置"></div><div id="plot" hidden></div><div id="geometry" hidden><button id="illustration" type="button" aria-label="放大教材插图"></button></div></div><div inert class="controls pair"><div class="range-row"><label for="s-a"><span data-copy="zh-CN">半边长</span><span data-copy="en">Half-width</span> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></label><input type="range" id="s-a" min="0.3" max="0.7" step="0.05" value="0.5"><output for="s-a" id="v-a"></output></div>
 <div class="range-row"><label for="s-z"><span data-copy="zh-CN">屏距</span><span data-copy="en">Distance</span> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span></label><input type="range" id="s-z" min="100" max="500" step="5" value="165"><output for="s-z" id="v-z"></output></div><div class="readout"><span data-copy="zh-CN">中心光强</span><span data-copy="en">Axial intensity</span> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo></mrow><annotation encoding="application/x-tex">I(0,0)/I_0=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span><span class="mord">/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span><output id="reading"></output></div><output class="sample" id="sample" hidden><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">x=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span> <span id="coordinate"></span>　<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi mathvariant="normal">/</mi><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo></mrow><annotation encoding="application/x-tex">I/I_0=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord">/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span> <span id="intensity"></span></output></div></figure>
 <p><span data-copy="zh-CN">三维装置中，短虚线沿入射方向延伸，标出光沿直线通过方孔时亮区的边界。两条斜实线表示从两条对边的中点发出的子波到达屏心的路径。装置图放大了方孔。屏上颜色越深，光强越大。</span><span data-copy="en">Dashed lines show the geometric projection. The oblique rays connect opposite edge midpoints to the center. Darker shading indicates greater intensity.</span></p>
 <p><span data-copy="zh-CN">方孔的半边长为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span>，完整边长为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">2a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal">a</span></span></span></span>。取 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0.50</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">a=0.50\,\mathrm{mm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.50</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">mm</span></span></span></span></span>，波长 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>500</mn><mtext> </mtext><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">\lambda=500\,\mathrm{nm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">500</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">nm</span></span></span></span></span>。将屏距 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span> 从 <a href="#experiment" data-values=".50,100" data-view="cut"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">100\,\mathrm{mm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">100</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">mm</span></span></span></span></span></a> 增大到 <a href="#experiment" data-values=".50,500" data-view="cut"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>500</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">500\,\mathrm{mm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">500</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">mm</span></span></span></span></span></a>，观察横、竖两个方向上亮斑的数目和位置。把屏停在 <a href="#experiment" data-values=".50,250" data-view="cut"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>250</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">250\,\mathrm{mm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">250</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">mm</span></span></span></span></span></a> 处，还能看到中心比附近的一些亮斑暗。</span><span data-copy="en">Change the screen distance at fixed half-width. The central spot can become dimmer than nearby peaks. <a href="#experiment" data-values=".50,100" data-view="cut"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">100\,\mathrm{mm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">100</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">mm</span></span></span></span></span></a> <a href="#experiment" data-values=".50,500" data-view="cut"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>500</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">500\,\mathrm{mm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">500</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">mm</span></span></span></span></span></a> <a href="#experiment" data-values=".50,250" data-view="cut"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>250</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">250\,\mathrm{mm}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">250</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">mm</span></span></span></span></span></a></span></p>
@@ -255,29 +737,116 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <div id="big"></div>
 </dialog>
 </main>
-<script defer src="data-a97110fc8d.js" onerror="labError()"></script><script defer src="simulation-9c88079e7a.js" onerror="labError()"></script>
-<script>
-// The article and its navigation are ready before the deferred simulation runs.
-if (parent !== window) parent.postMessage({articleReady:true}, '*');
-document.getElementById('back-blog').addEventListener('click',()=>{
- parent.postMessage({backToBlog:true},'*');
-});
-const directory=document.querySelector('.rail-list');
-directory.addEventListener('dragstart',event=>event.preventDefault());
-document.addEventListener('click',event=>{
- const entry=event.target.closest('.rail-list a');
- const selection=window.getSelection();
- if(entry && event.detail && selection && !selection.isCollapsed && selection.containsNode(entry,true)){
-   event.preventDefault();
-   event.stopPropagation();
-   return;
- }
- const link=event.target.closest('[data-optics]');
- if(link){event.preventDefault();parent.postMessage({experiment:Number(link.dataset.optics)},'*')}
- else {
-   const anchor=event.target.closest('a[href^="#"]');
-   if(anchor){event.preventDefault();document.getElementById(anchor.hash.slice(1))?.scrollIntoView()}
- }
-},true);
-</script></body>
+<script type="application/json" id="lab-scripts">{"scripts":["data-a97110fc8d.js","simulation-9c88079e7a.js"]}</script>
+<script>(() => {
+  const root = document.documentElement;
+  const config = JSON.parse(document.getElementById('lab-scripts').textContent);
+  const lab = document.getElementById('experiment');
+  const status = document.getElementById('lab-load');
+  const retry = document.getElementById('lab-retry');
+  const toggle = document.getElementById('toggle');
+  let started = false;
+  let attempt = 0;
+
+  function language(lang) {
+    root.lang = lang;
+    document.querySelectorAll('.book-actions button').forEach(button => {
+      const zoom = button.hasAttribute('data-open');
+      button.title = lang === 'en' ? (zoom ? 'Zoom in' : 'Download SVG') : (zoom ? '放大' : '下载 SVG');
+      button.setAttribute('aria-label', button.title);
+    });
+  }
+
+  // The article directory and back button must also work if the lab is offline.
+  toggle.onclick = () => {
+    const open = document.querySelector('.rail nav').classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  document.getElementById('back-blog').onclick = () => {
+    if (parent !== window) parent.postMessage({backToBlog:true}, '*');
+    else location.href = '../';
+  };
+  document.addEventListener('click', event => {
+    const entry = event.target.closest('.rail-list a');
+    const selection = window.getSelection();
+    if (entry && event.detail && selection && !selection.isCollapsed && selection.containsNode(entry,true)) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    if (entry?.hasAttribute('data-optics')) {
+      event.preventDefault();
+      const experiment = Number(entry.dataset.optics);
+      if (parent !== window) parent.postMessage({experiment}, '*');
+      else location.href = (experiment + 1) + '.html?' + root.dataset.theme + '&' + root.lang;
+    } else {
+      const anchor = event.target.closest('a[href^="#"]');
+      if (anchor) {
+        event.preventDefault();
+        document.getElementById(anchor.hash.slice(1))?.scrollIntoView();
+      }
+    }
+  }, true);
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.append(script);
+    });
+  }
+  async function loadSimulation() {
+    retry.hidden = true;
+    lab.setAttribute('aria-busy', 'true');
+    const prefix = location.protocol === 'about:' ? 'optics/' : '';
+    // A failed preload can be reused for the lifetime of the document.
+    const suffix = attempt ? '?retry=' + attempt : '';
+    attempt++;
+    const scripts = config.scripts.map(file => prefix + file + suffix);
+    const simulation = scripts.pop();
+    try {
+      if (config.lesson) window.lesson = config.lesson;
+      if (scripts.length) {
+        // Fetch both in parallel, but initialize the simulation only after its data.
+        const preload = document.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'script';
+        preload.href = simulation;
+        document.head.append(preload);
+        await loadScript(scripts[0]);
+      }
+      await loadScript(simulation);
+      if (!document.getElementById('home').onclick) throw Error('Experiment did not initialize');
+      status.hidden = true;
+      lab.querySelectorAll('[inert]').forEach(control => control.removeAttribute('inert'));
+      language(root.lang);
+    } catch {
+      retry.hidden = false;
+    } finally {
+      lab.removeAttribute('aria-busy');
+    }
+  }
+  function activate() {
+    if (started) return;
+    started = true;
+    // Paint the visible article before requesting even the first lab resource.
+    requestAnimationFrame(() => requestAnimationFrame(loadSimulation));
+  }
+
+  retry.onclick = loadSimulation;
+  language(root.lang);
+  window.addEventListener('message', event => {
+    if (event.source !== parent) return;
+    if (location.protocol !== 'file:' && event.origin !== window.origin) return;
+    if (['zh-CN','en'].includes(event.data?.lang)) language(event.data.lang);
+    if (['light','dark'].includes(event.data?.theme)) root.dataset.theme = event.data.theme;
+    if (event.data?.activate) activate();
+  });
+  if (parent === window) activate();
+  else parent.postMessage({articleReady:true}, '*');
+})();
+</script>
+</body>
 </html>
