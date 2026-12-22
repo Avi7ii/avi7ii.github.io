@@ -119,91 +119,167 @@
     \qquad n = 1,2,\ldots
 \]
 
-\section*{二、展开初值和外力}
+\section*{二、求时间方程和初始条件}
 
-本征函数的内积为
+记 $\hat A=-\partial^2/\partial x^2$。
+由上一节的本征值方程，$\hat A X_n=\lambda_n X_n$。
+把位移和外力分别展开为
 
 \[
-    (X_n,X_m) = \int_0^l X_n(x)X_m(x)\,dx =
+    \begin{aligned}
+        u(x,t) &= \sum_{m=1}^{\infty} T_m(t) X_m(x), \\
+        f(x,t) &= \sum_{m=1}^{\infty} f_m(t) X_m(x).
+    \end{aligned}
+\]
+
+固定 $n$。
+求内积时把 $t$ 看作参数，只对 $x$ 积分。
+例如，$X_n$ 与位移 $u$ 的内积为
+
+\[
+    (X_n,u) = \int_0^l X_n(x) u(x,t)\,dx.
+\]
+
+将原方程左右两边同时与 $X_n(x)$ 作内积，得
+
+\[
+    \Bigl(
+        X_n,
+        \frac{\partial^2 u}{\partial t^2}
+        + 2\gamma \frac{\partial u}{\partial t}
+        + a^2 \hat A u
+    \Bigr)
+    = (X_n,f)
+\]
+
+由于 $X_n(x)$ 与 $t$ 无关，前两项中的时间导数可以移到内积外面，得
+
+\[
+    \begin{aligned}
+        & \frac{d^2}{dt^2}(X_n,u)
+          + 2\gamma \frac{d}{dt}(X_n,u) \\
+        & \qquad + a^2 (X_n,\hat A u) = (X_n,f).
+    \end{aligned}
+\]
+
+利用算符 $\hat A$ 的厄米性，$(X_n,\hat A u)=(\hat A X_n,u)$，上式变为
+
+\[
+    \begin{aligned}
+        & \frac{d^2}{dt^2}(X_n,u)
+          + 2\gamma \frac{d}{dt}(X_n,u) \\
+        & \qquad + a^2 (\hat A X_n,u) = (X_n,f).
+    \end{aligned}
+\]
+
+再利用本征方程 $\hat A X_n=\lambda_n X_n$，得
+
+\[
+    \begin{aligned}
+        & \frac{d^2}{dt^2}(X_n,u)
+          + 2\gamma \frac{d}{dt}(X_n,u) \\
+        & \qquad + a^2 \lambda_n (X_n,u) = (X_n,f).
+    \end{aligned}
+\]
+
+下面把内积写成展开系数的形式。
+由本征函数的正交性，
+
+\[
+    (X_n,X_m) =
     \begin{cases}
-        \dfrac{l}{2}, & n = m, \\
-        0, & n \ne m.
+        0, & m \ne n, \\[3pt]
+        \dfrac{l}{2}, & m = n.
     \end{cases}
 \]
 
-把弦的位移、初始位移和初始速度按同一组本征函数展开。
+因此，两个展开式与 $X_n$ 作内积后，都只剩下 $m=n$ 的一项。
 
 \[
     \begin{aligned}
-        u(x,t) &= \sum_{n = 1}^{\infty}T_n(t)X_n(x), \\
-        \phi(x) &= \sum_{n = 1}^{\infty}\phi_n X_n(x), \\
-        \psi(x) &= \sum_{n = 1}^{\infty}\psi_n X_n(x).
+        (X_n,u)
+        &= \sum_{m=1}^{\infty} T_m(t) (X_n,X_m) \\
+        &= T_n(t) (X_n,X_n), \\[6pt]
+        (X_n,f)
+        &= \sum_{m=1}^{\infty} f_m(t) (X_n,X_m) \\
+        &= f_n(t) (X_n,X_n).
     \end{aligned}
 \]
 
-在第一式中令 $t=0$，再对第一式求时间导数并令 $t=0$。
-分别与 $X_n(x)$ 求内积，由正交性得到
-
-% 与第 n 个本征函数求内积，其他项由正交性消去。
+将这两式代入上面的方程。
+由于 $(X_n,X_n)$ 与时间无关，求导时只需对 $T_n(t)$ 求导，得到
 
 \[
     \begin{aligned}
-        T_n(0) &= \phi_n = \frac{(X_n, \phi)}{(X_n,X_n)} \\
-        &= \frac{2}{l} \int_0^l \phi(x) \sin \frac{n\pi x}{l}\,dx, \\
-        T_n'(0) &= \psi_n = \frac{(X_n, \psi)}{(X_n,X_n)} \\
-        &= \frac{2}{l} \int_0^l \psi(x) \sin \frac{n\pi x}{l}\,dx.
+        & T_n''(t) (X_n,X_n) \\
+        & \quad + 2\gamma T_n'(t) (X_n,X_n) \\
+        & \quad + a^2 \lambda_n T_n(t) (X_n,X_n) \\
+        & = f_n(t) (X_n,X_n).
     \end{aligned}
 \]
 
-同样，把外力展开，并把前几项写出来：
+等式两边约去公因子 $(X_n,X_n)=l/2$，就得到第 $n$ 个时间函数满足的方程
+
+\[
+    T_n''(t) + 2\gamma T_n'(t)
+    + a^2 \lambda_n T_n(t) = f_n(t).
+\]
+
+本题中 $f(x,t)=e^{-t}X_2(x)$。
+外力与 $X_n$ 的内积为 $e^{-t}(X_n,X_2)$，故
 
 \[
     \begin{aligned}
-        f(x,t) &= \sum_{n = 1}^{\infty} f_n(t)X_n(x) \\
-        &= f_1(t)X_1(x) + f_2(t)X_2(x) + \cdots.
+        f_n(t)
+        &= \frac{(X_n,f)}{(X_n,X_n)} \\
+        &= e^{-t} \frac{(X_n,X_2)}{(X_n,X_n)} \\
+        &= \begin{cases}
+            e^{-t}, & n = 2, \\
+            0, & n \ne 2.
+        \end{cases}
     \end{aligned}
 \]
 
-题中给定的外力已经是一个本征函数乘以时间的函数：
+再把两个初始条件的左右两边分别与 $X_n$ 作内积，得
 
 \[
-    f(x,t) = e^{-t} \sin \frac{2\pi x}{l} = e^{-t}X_2(x).
+    \begin{aligned}
+        \left.(X_n,u)\right|_{t=0}
+        &= (X_n,\phi), \\[4pt]
+        \left.\frac{d}{dt}(X_n,u)\right|_{t=0}
+        &= (X_n,\psi).
+    \end{aligned}
 \]
 
-比较 $X_n(x)$ 的系数可知
-
-% 外力只含第二个本征函数，分两种情况写出系数。
+记 $\phi(x)$ 和 $\psi(x)$ 的第 $n$ 个展开系数分别为 $\phi_n$ 和 $\psi_n$，即
 
 \[
-    f_n(t) =
+    \begin{aligned}
+        \phi_n &= \frac{(X_n,\phi)}{(X_n,X_n)} \\
+        &= \frac{2}{l}\int_0^l \phi(x) \sin \frac{n\pi x}{l}\,dx, \\[6pt]
+        \psi_n &= \frac{(X_n,\psi)}{(X_n,X_n)} \\
+        &= \frac{2}{l}\int_0^l \psi(x) \sin \frac{n\pi x}{l}\,dx.
+    \end{aligned}
+\]
+
+将 $(X_n,u)=T_n(t)(X_n,X_n)$ 和上面两式代入初始条件，得
+
+\[
+    \begin{aligned}
+        T_n(0) (X_n,X_n) &= \phi_n (X_n,X_n), \\
+        T_n'(0) (X_n,X_n) &= \psi_n (X_n,X_n).
+    \end{aligned}
+\]
+
+两式分别约去 $(X_n,X_n)$，得 $T_n(0)=\phi_n$，$T_n'(0)=\psi_n$。
+记 $\omega_{0n}=a\sqrt{\lambda_n}=n\pi a/l$，便得到关于 $T_n(t)$ 的初值问题
+
+\[
     \begin{cases}
-        e^{-t}, & (n = 2), \\
-        0, & (n \ne 2).
+        T_n''(t) + 2\gamma T_n'(t) + \omega_{0n}^2 T_n(t) = f_n(t), \\
+        T_n(0) = \phi_n, \\
+        T_n'(0) = \psi_n.
     \end{cases}
-\]
-
-将位移和外力的展开式代入弦振动方程。
-利用 $X_n''(x)=-\lambda_n X_n(x)$，有
-
-\[
-    \begin{aligned}
-        & \sum_{n = 1}^{\infty}
-            \left[T_n''(t) + 2 \gamma T_n'(t) + a^2\lambda_n T_n(t)\right]X_n(x) \\
-        & \qquad = \sum_{n = 1}^{\infty}f_n(t)X_n(x).
-    \end{aligned}
-\]
-
-记第 $n$ 个驻波的固有角频率为 $\omega_{0n}=a\sqrt{\lambda_n}=n\pi a/l$。
-再比较两端的系数，得到时间方程及初始条件：
-
-\[
-    \left\{
-        \begin{aligned}
-            T_n''(t) + 2 \gamma T_n'(t) + \omega_{0n}^2 T_n(t) &= f_n(t), \\
-            T_n(0) &= \phi_n, \\
-            T_n'(0) &= \psi_n.
-        \end{aligned}
-    \right.
 \]
 
 \section*{三、对时间作拉普拉斯变换}

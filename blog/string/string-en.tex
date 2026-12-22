@@ -127,90 +127,167 @@ The eigenvalues and corresponding eigenfunctions are
     \qquad n = 1,2,\ldots
 \]
 
-\section*{2. Project the data and the force}
+\section*{2. Time equation and initial conditions}
 
-The eigenfunctions have inner products
+Let $\hat A=-\partial^2/\partial x^2$.
+The eigenvalue equation gives $\hat A X_n=\lambda_n X_n$.
+Expand the displacement and the force in these eigenfunctions.
 
 \[
-    (X_n,X_m) = \int_0^l X_n(x)X_m(x)\,dx =
+    \begin{aligned}
+        u(x,t) &= \sum_{m=1}^{\infty} T_m(t) X_m(x), \\
+        f(x,t) &= \sum_{m=1}^{\infty} f_m(t) X_m(x).
+    \end{aligned}
+\]
+
+Fix $n$.
+In each inner product we hold $t$ fixed and integrate over $x$.
+For the displacement $u$, this gives
+
+\[
+    (X_n,u) = \int_0^l X_n(x) u(x,t)\,dx.
+\]
+
+Take the inner product of both sides of the original equation with $X_n(x)$ to obtain
+
+\[
+    \Bigl(
+        X_n,
+        \frac{\partial^2 u}{\partial t^2}
+        + 2\gamma \frac{\partial u}{\partial t}
+        + a^2 \hat A u
+    \Bigr)
+    = (X_n,f)
+\]
+
+Since $X_n(x)$ is independent of $t$, both time derivatives can be taken outside the inner product.
+
+\[
+    \begin{aligned}
+        & \frac{d^2}{dt^2}(X_n,u)
+          + 2\gamma \frac{d}{dt}(X_n,u) \\
+        & \qquad + a^2 (X_n,\hat A u) = (X_n,f).
+    \end{aligned}
+\]
+
+Since $\hat A$ is Hermitian under the fixed-end boundary conditions, $(X_n,\hat A u)=(\hat A X_n,u)$.
+The equation becomes
+
+\[
+    \begin{aligned}
+        & \frac{d^2}{dt^2}(X_n,u)
+          + 2\gamma \frac{d}{dt}(X_n,u) \\
+        & \qquad + a^2 (\hat A X_n,u) = (X_n,f).
+    \end{aligned}
+\]
+
+Now use the eigenvalue equation $\hat A X_n=\lambda_n X_n$ to obtain
+
+\[
+    \begin{aligned}
+        & \frac{d^2}{dt^2}(X_n,u)
+          + 2\gamma \frac{d}{dt}(X_n,u) \\
+        & \qquad + a^2 \lambda_n (X_n,u) = (X_n,f).
+    \end{aligned}
+\]
+
+To express these inner products in terms of the expansion coefficients, use the orthogonality relation
+
+\[
+    (X_n,X_m) =
     \begin{cases}
-        \dfrac{l}{2}, & n = m, \\
-        0, & n \ne m.
+        0, & m \ne n, \\[3pt]
+        \dfrac{l}{2}, & m = n.
     \end{cases}
 \]
 
-Expand the displacement and both initial data in the same eigenfunctions.
+Taking the inner product with $X_n$ leaves only the term with $m=n$ in each series.
 
 \[
     \begin{aligned}
-        u(x,t) &= \sum_{n = 1}^{\infty}T_n(t)X_n(x), \\
-        \phi(x) &= \sum_{n = 1}^{\infty}\phi_n X_n(x), \\
-        \psi(x) &= \sum_{n = 1}^{\infty}\psi_n X_n(x).
+        (X_n,u)
+        &= \sum_{m=1}^{\infty} T_m(t) (X_n,X_m) \\
+        &= T_n(t) (X_n,X_n), \\[6pt]
+        (X_n,f)
+        &= \sum_{m=1}^{\infty} f_m(t) (X_n,X_m) \\
+        &= f_n(t) (X_n,X_n).
     \end{aligned}
 \]
 
-Set $t=0$ in the first series and in its time derivative.
-Taking the inner product with $X_n(x)$ gives
-
-% Orthogonality leaves only the nth term in each inner product.
+Substitute these expressions into the equation above.
+The factor $(X_n,X_n)$ is constant in time, so the time derivatives act only on $T_n(t)$.
 
 \[
     \begin{aligned}
-        T_n(0) &= \phi_n = \frac{(X_n, \phi)}{(X_n,X_n)} \\
-        &= \frac{2}{l} \int_0^l \phi(x) \sin \frac{n\pi x}{l}\,dx, \\
-        T_n'(0) &= \psi_n = \frac{(X_n, \psi)}{(X_n,X_n)} \\
-        &= \frac{2}{l} \int_0^l \psi(x) \sin \frac{n\pi x}{l}\,dx.
+        & T_n''(t) (X_n,X_n) \\
+        & \quad + 2\gamma T_n'(t) (X_n,X_n) \\
+        & \quad + a^2 \lambda_n T_n(t) (X_n,X_n) \\
+        & = f_n(t) (X_n,X_n).
     \end{aligned}
 \]
 
-Write out the first few terms of the force expansion:
+Cancel the common factor $(X_n,X_n)=l/2$ on both sides to obtain the equation for $T_n(t)$.
+
+\[
+    T_n''(t) + 2\gamma T_n'(t)
+    + a^2 \lambda_n T_n(t) = f_n(t).
+\]
+
+Here $f(x,t)=e^{-t}X_2(x)$, so its inner product with $X_n$ is $e^{-t}(X_n,X_2)$.
+Hence
 
 \[
     \begin{aligned}
-        f(x,t) &= \sum_{n = 1}^{\infty} f_n(t)X_n(x) \\
-        &= f_1(t)X_1(x) + f_2(t)X_2(x) + \cdots.
+        f_n(t)
+        &= \frac{(X_n,f)}{(X_n,X_n)} \\
+        &= e^{-t} \frac{(X_n,X_2)}{(X_n,X_n)} \\
+        &= \begin{cases}
+            e^{-t}, & n = 2, \\
+            0, & n \ne 2.
+        \end{cases}
     \end{aligned}
 \]
 
-The given force is a single eigenfunction multiplied by a function of time:
+Take the inner product of both sides of each initial condition with $X_n$.
 
 \[
-    f(x,t) = e^{-t} \sin \frac{2\pi x}{l} = e^{-t}X_2(x).
+    \begin{aligned}
+        \left.(X_n,u)\right|_{t=0}
+        &= (X_n,\phi), \\[4pt]
+        \left.\frac{d}{dt}(X_n,u)\right|_{t=0}
+        &= (X_n,\psi).
+    \end{aligned}
 \]
 
-Comparing coefficients of $X_n(x)$ gives
-
-% Only the second eigenfunction occurs in the force.
+Let $\phi_n$ and $\psi_n$ denote the coefficients of $X_n$ in the initial displacement and velocity.
 
 \[
-    f_n(t) =
+    \begin{aligned}
+        \phi_n &= \frac{(X_n,\phi)}{(X_n,X_n)} \\
+        &= \frac{2}{l}\int_0^l \phi(x) \sin \frac{n\pi x}{l}\,dx, \\[6pt]
+        \psi_n &= \frac{(X_n,\psi)}{(X_n,X_n)} \\
+        &= \frac{2}{l}\int_0^l \psi(x) \sin \frac{n\pi x}{l}\,dx.
+    \end{aligned}
+\]
+
+Substituting $(X_n,u)=T_n(t)(X_n,X_n)$ and the two coefficients into the initial conditions gives
+
+\[
+    \begin{aligned}
+        T_n(0) (X_n,X_n) &= \phi_n (X_n,X_n), \\
+        T_n'(0) (X_n,X_n) &= \psi_n (X_n,X_n).
+    \end{aligned}
+\]
+
+Canceling $(X_n,X_n)$ in each equation gives $T_n(0)=\phi_n$ and $T_n'(0)=\psi_n$.
+With $\omega_{0n}=a\sqrt{\lambda_n}=n\pi a/l$, the initial value problem becomes
+
+\[
     \begin{cases}
-        e^{-t}, & (n = 2), \\
-        0, & (n \ne 2).
+        T_n''(t) + 2\gamma T_n'(t) + \omega_{0n}^2 T_n(t) = f_n(t), \\
+        T_n(0) = \phi_n, \\
+        T_n'(0) = \psi_n.
     \end{cases}
-\]
-
-Substitute both series into the wave equation and use $X_n''(x)=-\lambda_n X_n(x)$.
-
-\[
-    \begin{aligned}
-        & \sum_{n = 1}^{\infty}
-            \left[T_n''(t) + 2 \gamma T_n'(t) + a^2\lambda_n T_n(t)\right]X_n(x) \\
-        & \qquad = \sum_{n = 1}^{\infty}f_n(t)X_n(x).
-    \end{aligned}
-\]
-
-Let $\omega_{0n}=a\sqrt{\lambda_n}=n\pi a/l$ be the natural angular frequency of the $n$th standing wave.
-Equating coefficients gives the initial value problem
-
-\[
-    \left\{
-        \begin{aligned}
-            T_n''(t) + 2 \gamma T_n'(t) + \omega_{0n}^2 T_n(t) &= f_n(t), \\
-            T_n(0) &= \phi_n, \\
-            T_n'(0) &= \psi_n.
-        \end{aligned}
-    \right.
 \]
 
 \section*{3. Laplace transformation in time}
