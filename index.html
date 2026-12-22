@@ -390,11 +390,10 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
 
       <div id="visit-privacy" hidden style="color:var(--luka-secondary);font-size:13px;margin:24px 0">
         <details>
-          <summary style="cursor:pointer"><span data-lang="zh-CN">访问统计与隐私设置</span><span data-lang="en">Visitor statistics and privacy</span></summary>
-          <p data-lang="zh-CN">是否允许赵志轩统计此主页的访问情况？同意后，腾讯云 EdgeOne 会在中国大陆境外处理网络出口 IP，估算城市，用每天不同的代号去重。本站统计库保存日期、国家或地区、城市、当日代号和浏览次数，用于查看历史趋势，不保存完整 IP。记录保留至删除。可随时访问本站 /#privacy 停用，拒绝不影响浏览。如有疑问请<a href="mailto:zhaozhixuan@stumail.ysu.edu.cn">联系我</a>。</p>
-          <p data-lang="en">Allow Zhixuan Zhao to measure visits to this homepage? Tencent Cloud EdgeOne processes your network IP outside mainland China to estimate your city. The statistics store keeps the date, country or region, city, a daily code for deduplication and views until deleted, without the full IP. You can decline or turn this off at /#privacy at any time without affecting access. <a href="mailto:zhaozhixuan@stumail.ysu.edu.cn">Contact me</a> with questions.</p>
-          <button type="button" value="yes"><span data-lang="zh-CN">允许统计</span><span data-lang="en">Allow</span></button>
-          <button type="button" value="no"><span data-lang="zh-CN">拒绝或停用</span><span data-lang="en">Decline or turn off</span></button>
+          <summary style="cursor:pointer;width:fit-content"><span data-lang="zh-CN">隐私设置</span><span data-lang="en">Privacy</span></summary>
+          <p data-lang="zh-CN">本主页默认统计访问量。腾讯云 EdgeOne 在中国大陆境外处理网络出口 IP，用于估算城市和按天去重。统计库保存日期、国家或地区、城市、每日去重代号和浏览次数，直至删除，不保存完整 IP。浏览器开启禁止追踪或全球隐私控制时，只统计浏览次数。可在此停用本浏览器的后续统计。<a href="mailto:zhaozhixuan@stumail.ysu.edu.cn">联系我</a></p>
+          <p data-lang="en">This homepage counts visits by default. Tencent Cloud EdgeOne processes your network IP outside mainland China to estimate your city and count distinct IPs per day. The statistics store keeps the date, country or region, city, daily code and views until deleted, without the full IP. With Do Not Track or Global Privacy Control, only views count. You can turn off future measurement in this browser. <a href="mailto:zhaozhixuan@stumail.ysu.edu.cn">Contact me</a></p>
+          <button type="button" style="color:inherit;font:inherit;cursor:pointer;border:1px solid var(--luka-hairline);border-radius:6px;padding:4px 10px;background:transparent"></button>
           <span role="status" aria-live="polite"></span>
         </details>
       </div>
@@ -402,44 +401,48 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
       (() => {
         if (location.origin !== 'https://www.zzxspace.com' || !['/', '/index.html'].includes(location.pathname)) return;
         const box = document.getElementById('visit-privacy');
+        const details = box.querySelector('details');
+        const button = box.querySelector('button');
         const pref = 'zzx-visit-v1';
-        const disabled = navigator.doNotTrack === '1' || navigator.globalPrivacyControl;
-        let choice, sent = false;
-        try { choice = localStorage.getItem(pref); } catch {}
+        const countOnly = navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+        let off = false, sent = false, temporary = false;
+        try { off = localStorage.getItem(pref) === 'no'; } catch {}
         function record() {
-          if (sent || disabled || choice !== 'yes' || document.visibilityState !== 'visible') return;
+          if (sent || off || location.hash === '#privacy' || document.visibilityState !== 'visible') return;
           sent = true;
-          fetch('https://stats.zzxspace.com/visit', {
+          fetch('https://stats.zzxspace.com/' + (countOnly ? 'count' : 'visit'), {
             method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true
           }).catch(() => {});
         }
         function refresh() {
           const cn = document.documentElement.lang === 'zh-CN';
-          const active = choice === 'yes' && !disabled;
-          box.querySelector('[role="status"]').textContent = disabled
-            ? (cn ? '浏览器已禁止追踪' : 'Disabled by your browser')
-            : (cn ? (active ? '已允许' : '未开启') : (active ? 'Enabled' : 'Off'));
+          button.textContent = off ? (cn ? '开启统计' : 'Enable statistics') : (cn ? '停用统计' : 'Turn off statistics');
+          const state = off ? (cn ? '已停用' : 'Off') : countOnly ? (cn ? '仅统计浏览量' : 'Views only') : (cn ? '已开启' : 'On');
+          box.querySelector('[role="status"]').textContent = state + (temporary ? (cn ? '（仅本页有效）' : ' (this page only)') : '');
         }
         function showSettings() {
-          box.hidden = location.hash !== '#privacy';
-          box.querySelector('details').open = !box.hidden;
-          if (!box.hidden) box.scrollIntoView({block:'center'});
+          if (location.hash === '#privacy') {
+            details.open = true;
+            box.scrollIntoView({block:'center'});
+          }
         }
-        window.addEventListener('hashchange', showSettings);
-        showSettings();
-        for (const button of box.querySelectorAll('button')) {
-          button.style.cssText='color:inherit;font:inherit;cursor:pointer;border:1px solid var(--luka-hairline);border-radius:6px;padding:4px 10px;background:transparent';
-          button.disabled = disabled && button.value === 'yes';
-          button.onclick = () => {
-            choice = button.value;
-            try { localStorage.setItem(pref, choice); } catch {}
-            refresh(); record();
-          };
-        }
+        button.onclick = () => {
+          off = !off;
+          try {
+            if (off) localStorage.setItem(pref, 'no');
+            else localStorage.removeItem(pref);
+            temporary = false;
+          } catch { temporary = true; }
+          refresh();
+        };
         document.addEventListener('localechange', refresh);
         document.addEventListener('visibilitychange', record);
-        window.addEventListener('storage', e => { if (e.key === pref || !e.key) { choice = e.newValue; refresh(); } });
-        refresh(); record();
+        window.addEventListener('storage', e => {
+          if (e.key === pref || e.key === null) { off = e.newValue === 'no'; refresh(); }
+        });
+        window.addEventListener('hashchange', showSettings);
+        box.hidden = false;
+        refresh(); showSettings(); record();
       })();
       </script>
     </main>
