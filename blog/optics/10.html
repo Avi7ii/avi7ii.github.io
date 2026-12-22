@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>圆孔夫琅禾费衍射</title>
+<title>Fraunhofer diffraction by a circular aperture</title>
 <meta name="description" content="圆孔夫琅禾费衍射的光路、光强分布和交互演示。">
 <link rel="icon" href="data:,">
 <script>
@@ -697,8 +697,55 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
   let started = false;
   let attempt = 0;
 
+  // The lab recreates the inline diagrams when it starts and when a figure opens.
+  function diagramLabels(scope) {
+    const names = [
+      ['不等强度双光束干涉', 'Unequal beam intensities'],
+      ['等强度双光束干涉', 'Equal beam intensities']
+    ];
+    for (const label of scope.querySelectorAll('svg text')) {
+      const pair = names.find(translations => translations.includes(label.textContent));
+      if (pair) label.textContent = pair[root.lang === 'en' ? 1 : 0];
+    }
+  }
+  function caption(figure) {
+    return [...figure.querySelectorAll('figcaption > span [data-copy="' + root.lang + '"]')]
+      .map(part => part.textContent).join(' ');
+  }
+  document.addEventListener('click', event => {
+    const figure = event.target.closest('.art, [data-open]')?.closest('.book');
+    if (!figure || !document.getElementById('viewer').open) return;
+    document.getElementById('viewtitle').textContent = caption(figure);
+    diagramLabels(document.getElementById('big'));
+  });
+
   function language(lang) {
     root.lang = lang;
+    const en = lang === 'en';
+    document.title = document.querySelector('h1 [data-copy="' + lang + '"]').textContent;
+    const reset = document.getElementById('home');
+    reset.title = en ? 'Reset view and parameters' : '复位视角和参数';
+    reset.setAttribute('aria-label', reset.title);
+    document.querySelector('.rail nav').setAttribute('aria-label', en ? 'Optics experiments' : '十个光学实验');
+    document.querySelector('.bar-left').setAttribute('aria-label', en ? 'Choose a view' : '选择观察方式');
+    lab.setAttribute('aria-label', document.title + (en ? ' simulation' : '交互演示'));
+    document.getElementById('volume').setAttribute('aria-label',
+      en ? 'Rotatable 3D view of ' + document.title : '可旋转的' + document.title + '实验装置');
+    document.getElementById('field')?.setAttribute('aria-label',
+      en ? 'Beam overlap in longitudinal section' : '两束光在纵截面内的交叠区');
+    document.getElementById('illustration')?.setAttribute('aria-label',
+      en ? 'Zoom in on the textbook figure' : '放大教材插图');
+    document.getElementById('example')?.setAttribute('aria-label',
+      en ? 'View the fringes at 60° on the screen' : '在观察屏上查看夹角为 60° 的条纹');
+    for (const figure of document.querySelectorAll('.book')) {
+      const name = caption(figure);
+      const art = figure.querySelector('.art');
+      art.setAttribute('aria-label', (en ? 'Zoom in on ' : '放大') + name);
+      art.querySelectorAll('img').forEach(img => img.alt = name);
+      art.querySelectorAll('svg').forEach(svg => svg.setAttribute('aria-label', name));
+    }
+    const plot = document.getElementById('art1');
+    if (plot) diagramLabels(plot);
     document.querySelectorAll('.book-actions button').forEach(button => {
       const zoom = button.hasAttribute('data-open');
       button.title = lang === 'en' ? (zoom ? 'Zoom in' : 'Download SVG') : (zoom ? '放大' : '下载 SVG');

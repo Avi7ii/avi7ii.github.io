@@ -1,9 +1,7 @@
 (() => {
   const root = document.documentElement;
-  const storageKey = 'luka-language';
-  try {
-    if (localStorage.getItem(storageKey) === 'zh-CN') root.lang = 'zh-CN';
-  } catch {}
+  // Clear the old preference once for returning visitors.
+  try { localStorage.removeItem('luka-language'); } catch {}
 
   document.addEventListener('DOMContentLoaded', () => {
     const languageToggle = document.getElementById('languageToggle');
@@ -23,12 +21,13 @@
       document.dispatchEvent(new Event('localechange'));
     }
 
-    applyLanguage(root.lang);
+    applyLanguage('en');
+    window.addEventListener('pageshow', event => {
+      if (event.persisted && root.lang !== 'en') applyLanguage('en');
+    });
     languageToggle.hidden = false;
     languageToggle.addEventListener('click', () => {
-      const language = root.lang === 'en' ? 'zh-CN' : 'en';
-      applyLanguage(language);
-      try { localStorage.setItem(storageKey, language); } catch {}
+      applyLanguage(root.lang === 'en' ? 'zh-CN' : 'en');
     });
   });
 })();
