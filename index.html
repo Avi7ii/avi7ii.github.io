@@ -389,19 +389,16 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
       </section>
 
       <div id="visit-privacy" hidden style="color:var(--luka-secondary);font-size:13px;margin:24px 0">
-        <details>
-          <summary style="cursor:pointer;width:fit-content"><span data-lang="zh-CN">隐私设置</span><span data-lang="en">Privacy</span></summary>
-          <p data-lang="zh-CN">本主页默认统计访问量。腾讯云 EdgeOne 在中国大陆境外处理网络出口 IP，用于估算城市和按天去重。统计库保存日期、国家或地区、城市、每日去重代号和浏览次数，直至删除，不保存完整 IP。浏览器开启禁止追踪或全球隐私控制时，只统计浏览次数。可在此停用本浏览器的后续统计。<a href="mailto:zhaozhixuan@stumail.ysu.edu.cn">联系我</a></p>
-          <p data-lang="en">This homepage counts visits by default. Tencent Cloud EdgeOne processes your network IP outside mainland China to estimate your city and count distinct IPs per day. The statistics store keeps the date, country or region, city, daily code and views until deleted, without the full IP. With Do Not Track or Global Privacy Control, only views count. You can turn off future measurement in this browser. <a href="mailto:zhaozhixuan@stumail.ysu.edu.cn">Contact me</a></p>
-          <button type="button" style="color:inherit;font:inherit;cursor:pointer;border:1px solid var(--luka-hairline);border-radius:6px;padding:4px 10px;background:transparent"></button>
-          <span role="status" aria-live="polite"></span>
-        </details>
+        <strong><span data-lang="zh-CN">隐私设置</span><span data-lang="en">Privacy settings</span></strong>
+        <p data-lang="zh-CN">本主页默认统计访问量。腾讯云 EdgeOne 在中国大陆境外处理网络出口 IP，用于估算城市和按天去重。统计库保存日期、国家或地区、城市、每日去重代号和浏览次数，直至删除，不保存完整 IP。浏览器开启禁止追踪或全球隐私控制时，只统计浏览次数。可在此停用本浏览器的后续统计。<a href="mailto:zhaozhixuan@stumail.ysu.edu.cn">联系我</a></p>
+        <p data-lang="en">This homepage counts visits by default. Tencent Cloud EdgeOne processes your network IP outside mainland China to estimate your city and count distinct IPs per day. The statistics store keeps the date, country or region, city, daily code and views until deleted, without the full IP. With Do Not Track or Global Privacy Control, only views count. You can turn off future measurement in this browser. <a href="mailto:zhaozhixuan@stumail.ysu.edu.cn">Contact me</a></p>
+        <button type="button" style="color:inherit;font:inherit;cursor:pointer;border:1px solid var(--luka-hairline);border-radius:6px;padding:4px 10px;background:transparent"></button>
+        <span role="status" aria-live="polite"></span>
       </div>
       <script>
       (() => {
         if (location.origin !== 'https://www.zzxspace.com' || !['/', '/index.html'].includes(location.pathname)) return;
         const box = document.getElementById('visit-privacy');
-        const details = box.querySelector('details');
         const button = box.querySelector('button');
         const pref = 'zzx-visit-v1';
         const countOnly = navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true;
@@ -421,10 +418,8 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
           box.querySelector('[role="status"]').textContent = state + (temporary ? (cn ? '（仅本页有效）' : ' (this page only)') : '');
         }
         function showSettings() {
-          if (location.hash === '#privacy') {
-            details.open = true;
-            box.scrollIntoView({block:'center'});
-          }
+          box.hidden = location.hash !== '#privacy';
+          if (!box.hidden) box.scrollIntoView({block:'center'});
         }
         button.onclick = () => {
           off = !off;
@@ -441,7 +436,6 @@ a, a *, [role="link"]{-webkit-user-select:text;user-select:text}
           if (e.key === pref || e.key === null) { off = e.newValue === 'no'; refresh(); }
         });
         window.addEventListener('hashchange', showSettings);
-        box.hidden = false;
         refresh(); showSettings(); record();
       })();
       </script>
